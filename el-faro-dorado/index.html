@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="https://lh3.googleusercontent.com/a-/ALV-UjXcxx8sSlXiProGX_Nzq7QCdIwNoCqos1UsmGcTwbiMcuEi0Ac=s400-p-k-no">
+<meta name="robots" content="noindex,nofollow">
+<title>El Faro Dorado · Mariscos en la Cuauhtémoc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plantilla Zimo · paleta noche · Fraunces + Manrope */
+:root{color-scheme:light;--night:#14202e;--night2:#0e1722;--cream:#efe9dd;--paper:#faf7f1;--ink:#1a2230;--muted:#5f6670;--gold:#c8952f;--gold2:#e6c27a;--line:rgba(20,32,46,.14)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}img{display:block;width:100%;height:100%;object-fit:cover}
+.w{max-width:1180px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.015em}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 28px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1.5px solid currentColor;white-space:nowrap}
+.btn.fill{background:var(--gold);border-color:var(--gold);color:#1a1205}
+.muestra{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:sticky;top:0;z-index:7;background:var(--gold);color:#1a1205;font:700 12px/1.4 Manrope,sans-serif;letter-spacing:.08em;text-align:center;padding:9px 16px;padding-top:calc(9px + env(safe-area-inset-top,0px))}
+nav{position:sticky;top:calc(36px + env(safe-area-inset-top,0px));z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{white-space:nowrap;display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-size:28px;font-weight:600;font-style:italic;color:var(--night);line-height:1}
+.logo img{height:52px;width:auto}
+.hlogo{width:150px;height:auto;margin-bottom:26px}
+.cols .logo img{height:150px;width:auto}
+.links{display:flex;align-items:center;gap:32px;font-size:14px;color:var(--muted)}
+.links .btn{height:42px;padding:0 22px;font-size:12px}
+figure{position:relative}
+figure.mk::after{content:"MUESTRA";position:absolute;right:14px;bottom:12px;font:700 11px/1 Manrope,sans-serif;letter-spacing:.2em;color:#fff;background:rgba(14,23,34,.55);padding:6px 10px;border-radius:99px}
+.hero{background:var(--night);color:var(--cream)}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:80px;padding-bottom:80px}
+.hero .eyebrow{color:var(--gold2);margin-bottom:22px}
+.hero h1{font-size:clamp(44px,6vw,76px);line-height:1.02;margin-bottom:24px}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.hero p{font-size:17px;color:#cfd4da;max-width:450px;margin-bottom:36px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.line{color:var(--cream)}
+.hero figure{border-radius:28px;overflow:hidden;aspect-ratio:4/5}
+.meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;padding-top:28px;border-top:1px solid rgba(239,233,221,.18);font-size:14px;color:#c2c8cf}
+.meta b{display:block;font-family:Fraunces,serif;font-size:30px;color:var(--cream);font-weight:600;line-height:1.1}
+section{padding:110px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.split figure{border-radius:28px;overflow:hidden;aspect-ratio:4/3}
+.split .eyebrow{color:var(--gold);margin-bottom:18px}
+h2{font-size:clamp(36px,4.4vw,56px);line-height:1.05;margin-bottom:22px}
+.lead{color:var(--muted);font-size:17px;max-width:470px;margin-bottom:30px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.pills span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.menu{background:var(--cream)}
+.menu .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}
+.menu figure.big{border-radius:28px;overflow:hidden;aspect-ratio:4/5;position:sticky;top:140px}
+.item{display:flex;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.item .th{width:76px;height:76px;border-radius:14px;overflow:hidden;flex:none}
+.item h3{font-family:Fraunces,serif;font-size:23px;font-weight:600;line-height:1.15;margin-bottom:3px}
+.item p{color:var(--muted);font-size:15px}
+.item .tx{flex:1}.nl{display:flex;justify-content:space-between;align-items:baseline;gap:14px}.pr{font-weight:700;white-space:nowrap;font-size:16px}
+.fv{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.item{align-items:flex-start}
+.cat{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:34px 0 4px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.cat:first-of-type{margin-top:8px}
+.menu .note{margin-top:28px;font-size:14px;color:var(--muted)}
+.band{background:var(--night);color:#fff;padding:96px 0}
+.band .eyebrow{color:var(--gold2);margin-bottom:28px;text-align:center}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.quote{border-top:1px solid rgba(255,255,255,.28);padding-top:24px}
+.quote .st{color:var(--gold2);letter-spacing:3px;font-size:14px;margin-bottom:12px}
+.quote p{font-family:Fraunces,serif;font-size:22px;line-height:1.3;font-weight:500;margin-bottom:18px}
+.quote span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#aeb7c2}
+.score{text-align:center;margin-top:56px;font-size:15px;color:#c2c8cf}
+.score b{font-family:Fraunces,serif;font-size:48px;color:#fff;font-weight:600;display:block;line-height:1}
+.score i{font-style:normal;color:var(--gold2);letter-spacing:4px;display:block;margin:8px 0 6px}
+.visit .rows{margin:8px 0 30px}
+.visit .row{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.visit .row dt{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);padding-top:3px}
+.visit .row a{border-bottom:1px solid var(--gold)}
+.map{border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:#e7e2d6;position:relative;display:block}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map .gm{position:absolute;top:14px;left:14px;background:#fff;color:#3c4043;font:600 12px/1 Manrope,sans-serif;padding:7px 11px;border-radius:99px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.map .open{position:absolute;left:18px;right:18px;bottom:18px;background:var(--paper);border-radius:18px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.map .open b{font-family:Fraunces,serif;font-size:19px;display:block}
+.map .open span.go{color:var(--gold);font-weight:700;white-space:nowrap}
+footer{background:var(--night2);color:#c2c8cf;padding:72px 0 40px}
+.ig{margin-bottom:22px}.ig .eyebrow{color:var(--gold2)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:64px}
+.strip figure{border-radius:18px;overflow:hidden;aspect-ratio:1}
+.cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;font-size:14px}
+.cols .logo{font-size:40px;margin-bottom:16px;color:var(--gold2)}
+.cols h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);margin-bottom:14px}
+.cols li{list-style:none;margin-bottom:8px}
+.legal{margin-top:56px;padding-top:24px;border-top:1px solid rgba(239,233,221,.12);font-size:12px;color:#7f8893;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.fhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.fhead h2{margin-bottom:0}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.fcard{background:var(--paper);border-radius:24px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.fcard figure{aspect-ratio:4/5;overflow:hidden}
+.fb{padding:20px 22px 24px}
+.fb h3{font-family:Fraunces,serif;font-size:22px;font-weight:600;line-height:1.2}
+.fb p{color:var(--muted);font-size:15px;margin-top:6px}
+.fend{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.fend p{color:var(--muted);max-width:480px}
+@media(max-width:860px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fhead .btn{display:none}.fcard{border-radius:18px}.fb{padding:14px}.fb h3{font-size:18px}.fb p{display:none}.fb .nl{flex-direction:column;gap:2px}}
+.logo img,.hlogo{border-radius:50%;background:#fff}
+.hlogo{padding:4px}
+.mbar{display:none}
+@media(max-width:860px){
+ .links a:not(.btn){display:none}
+ .mx{display:none}
+ .hero .w{grid-template-columns:1fr;gap:36px;padding-top:36px;padding-bottom:56px}
+ .hero figure{aspect-ratio:4/4.4;order:-1;border-radius:22px}
+ .split,.menu .grid{grid-template-columns:1fr;gap:36px}
+ .menu figure.big{position:static;aspect-ratio:4/3.4}
+ section{padding:72px 0}.band{padding:72px 0}
+ .quotes{grid-template-columns:1fr;gap:22px}
+ .strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:44px}
+ .cols{grid-template-columns:1fr 1fr;gap:28px}.cols>div:first-child{grid-column:1/-1}
+ .visit .row{grid-template-columns:110px 1fr}
+ .map{aspect-ratio:4/3.6}
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+ .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--line)}
+ .mbar .btn{flex:1;height:48px;padding:0 12px}
+}
+@media(max-width:420px){.logo img{height:44px}.logo{font-size:21px}.hlogo{width:120px}.visit .row{grid-template-columns:96px 1fr}}
+</style></head><body>
+
+<div class="muestra">MUESTRA<span class="mx"> DE DISEÑO PARA EL FARO DORADO</span> · Preparada por Matteo<span class="mx"> · No es el sitio oficial</span></div>
+<nav><div class="w"><a href="#" class="logo"><img src="https://lh3.googleusercontent.com/a-/ALV-UjXcxx8sSlXiProGX_Nzq7QCdIwNoCqos1UsmGcTwbiMcuEi0Ac=s400-p-k-no" alt=""><span>El Faro Dorado</span></a><div class="links"><a href="#nosotros">Nosotros</a><a href="#menu">Favoritos</a><a href="menu/">Menú</a><a href="#visitanos">Visítanos</a><a class="btn fill" href="https://wa.me/525566114723?text=Hola%2C%20quiero%20hacer%20una%20reserva%20en%20El%20Faro%20Dorado">Reservar</a></div></div></nav>
+
+<header class="hero"><div class="w"><div>
+<img class="hlogo" src="https://lh3.googleusercontent.com/a-/ALV-UjXcxx8sSlXiProGX_Nzq7QCdIwNoCqos1UsmGcTwbiMcuEi0Ac=s400-p-k-no" alt="Logo de El Faro Dorado">
+<p class="eyebrow">Mariscos · Colonia Cuauhtémoc, CDMX</p>
+<h1 class="serif">Mariscos frescos, <em>con sabor de la costa</em>, en Río Pánuco.</h1>
+<p>Aguachiles, tostadas, tacos de pulpo mongol y camarón caramelo. Al sentarte, un caldito de camarón de cortesía.</p>
+<div class="cta"><a class="btn line" href="#menu">Ver menú</a><a class="btn fill" href="https://wa.me/525566114723?text=Hola%2C%20quiero%20hacer%20una%20reserva%20en%20El%20Faro%20Dorado">Reservar mesa</a></div>
+<div class="meta"><div><b>5.0 ★</b>2,917 reseñas en Google</div><div><b>7 días</b>desde las 12:00 pm</div></div>
+</div><figure class="mk"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SGCTA2Qi1t4nSPdnlTKqKAFNS1_TdHE7-FaS_UrNBW2LWuW1DOnckk2HzJz_Z0ull1DAOyVL3uAyTd11rV8UvMWMnpmyjPxgHfN6zwhD4Jya3c_EQGjA-jI4hS8v1o14Kteq-qIxRSNiBc=w1000-h1250-p-k-no" alt="Mesa con platillos de El Faro Dorado"></figure></div></header>
+
+<section id="nosotros"><div class="w split"><figure class="mk"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SsWTF7awzWkGPrc7WVJxJsR94CRvSo2RDsgpb1eHmnjviAHYt9NhLF-X2gtTkHgyHsAIxM0EoBW-OmYxHKayhC8y_m4KNDoTJzUvMDaBong4O8nu6UhOGgZLwS5f7FiC39iYITeXrX_1YD=w1200-h900-p-k-no" alt="Salón de El Faro Dorado"></figure><div>
+<p class="eyebrow">Nosotros</p><h2 class="serif">Una marisquería de barrio, hecha con cariño.</h2>
+<p class="lead">En El Faro Dorado servimos mariscos frescos con recetas de la costa y sello norteño: aguachiles, ceviches, ostiones, tostadas y tacos, con buena música y un servicio que nuestros clientes mencionan una y otra vez.</p>
+<div class="pills"><span>Aguachiles</span><span>Tostadas</span><span>Tacos</span><span>Ostiones</span><span>Ceviches</span><span>Pastas</span><span>Para llevar</span><span>A domicilio</span></div>
+<a class="btn" style="color:var(--gold)" href="#menu">Lo más pedido</a></div></div></section>
+
+<section class="menu" id="menu"><div class="w">
+<div class="fhead"><div><p class="eyebrow" style="color:var(--gold);margin-bottom:18px">Los favoritos</p><h2 class="serif">Lo más pedido de la casa.</h2></div>
+<a class="btn fill" href="menu/">Ver menú completo</a></div>
+<div class="fgrid"><article class="fcard"><figure class="mk"><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLeKTPED_UAPR2Md7iMi7XZ-LoVSUc5DGhXNogw57-qmO-rR_QWs_vkcbHNCSqh3fFtRKtV2MJ748A88tdQDssCnZ_b87vVl5qsVphmhGv25WcZw9I0OC_cepUivWzzQy3kP67DZCYudbi_n=w720-h900-p-k-no" alt="Tostada coqueta"></figure><div class="fb"><div class="nl"><h3>Tostada coqueta</h3><span class="pr">$130</span></div><p>Atún, salsa mirin, abanico de aguacate, pepino y poro frito en tostada wonton.</p></div></article><article class="fcard"><figure class="mk"><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLeMq3ReDVigCV3-my1GmZWKUDWzZ1jJyDX4K8koB8IqldzClfO6_zCHhVkuiLZ1Ar149GXizpZJIDXCZBYHEKRwEZ--OoA6l0JYczYlK7W72BY0uktKE9tjGr8hXu90WwPRzn29rngKbAMZ=w720-h900-p-k-no" alt="Tostada Culiacán"></figure><div class="fb"><div class="nl"><h3>Tostada Culiacán</h3><span class="pr">$130</span></div><p>Pulpo, atún, aderezo spicy, salsa negra, aguacate y salsa macha.</p></div></article><article class="fcard"><figure class="mk"><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLfLcuMokb2fpuEXfZcsO7dtuvn2g_f8wzD0P3KxSjABFe2bWzJVDQy1yMS_5dQODtIiLMrBKgISnD8JZha9JvHjfnco5al1FP9sAtAeGKXWiQOES4heWte9011TTHLXPpYOBUGhvzNMcfYn=w720-h900-p-k-no" alt="Aguachile de camarón"></figure><div class="fb"><div class="nl"><h3>Aguachile de camarón</h3><span class="pr">$240</span></div><p>Camarón curtido, pepino, aguacate, cebolla y chile serrano, con la salsa que elijas.</p></div></article><article class="fcard"><figure class="mk"><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLenDJ8BMsSOqCA-lraUaL8t2DLIaPNpDrGHmhUa437vdS3htbQWPHaGn8bDRgYssQnFwvlL9Li98ko0kPfzEolT_up5HlxypZyV39hk2hpFL125-4ljvwV8C-YnxppJE784lC_T8UnY_awM=w720-h900-p-k-no" alt="Taco de pulpo mongol"></figure><div class="fb"><div class="nl"><h3>Taco de pulpo mongol</h3><span class="pr">$115</span></div><p>Pulpo, tocino, salsa mongol, queso, poro frito y aguacate.</p></div></article><article class="fcard"><figure class="mk"><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLeavGe-V6Fj0oU-DDOChq6O10GYWU7BiSNluy5NSBT5apP1RxwkbvtT3sXUE6KL9AVP2OdU67dPtZfW7a0wkVATi26NulCbFjvYQ4dGaOSlWbyG0ssDnvnuk3n1GDR5rAySGLIHwv_Edxpv=w720-h900-p-k-no" alt="Taco camarón caramelo"></figure><div class="fb"><div class="nl"><h3>Taco camarón caramelo</h3><span class="pr">$70</span></div><p>Camarón, lechuga, aguacate y aderezo roca.</p></div></article><article class="fcard"><figure class="mk"><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLfPkfrlXdnCtRvOVcuhle2Cz7FpOklDdl2XPOkmztECbbdJilI_d7nKn4X244aCAkRJOVRmitqSbHxWyabjG--akdhnuvYRgZ9ir7CkYxGG4_usL1-3kTqN7nG6DWH-DFsvzf5T8kl4AS5A=w720-h900-p-k-no" alt="Curricanes de salmón"></figure><div class="fb"><div class="nl"><h3>Curricanes de salmón</h3><span class="pr">$125</span></div><p>Láminas de salmón rellenas con aguacate y spicy kani kama, con ponzu y aceite Rayu.</p></div></article></div>
+<div class="fend"><p>Más de 70 platillos: tostadas, aguachiles, ceviches, tacos, especialidades de la costa, carnes y postres.</p><div class="cta"><a class="btn fill" href="menu/">Ver menú completo</a><a class="btn" style="color:var(--ink)" href="https://wa.me/525566114723?text=Hola%2C%20quiero%20hacer%20una%20reserva%20en%20El%20Faro%20Dorado">Reservar mesa</a></div></div>
+</div></section>
+
+<div class="band" id="resenas"><div class="w"><p class="eyebrow">Lo que dicen de nosotros</p><div class="quotes">
+<div class="quote"><div class="st">★★★★★</div><p>“El servicio increíble, Jorge un gran anfitrión y la mesera muy atenta. Y no se diga la comida. Deliciosa. Recomiendo el pulpo zarandeado.”</p><span>Reseña en Google</span></div>
+<div class="quote"><div class="st">★★★★★</div><p>“Fácilmente la mejor comida mexicana que hemos probado, y somos residentes que hemos recorrido todo México.”</p><span>Reseña en Google · traducida</span></div>
+<div class="quote"><div class="st">★★★★★</div><p>“Excelente experiencia en El Faro Dorado. Tuvimos una muy buena experiencia.”</p><span>Reseña en Google</span></div>
+</div>
+<div class="score"><b>5.0 de 5</b><i>★★★★★</i>con 2,917 reseñas en Google</div></div></div>
+
+<section class="visit" id="visitanos"><div class="w split"><div>
+<p class="eyebrow">Visítanos</p><h2 class="serif">Te esperamos en la Cuauhtémoc.</h2>
+<dl class="rows">
+<div class="row"><dt>Lunes a sábado</dt><dd>12:00 – 8:00 pm</dd></div>
+<div class="row"><dt>Domingo</dt><dd>12:00 – 7:00 pm</dd></div>
+<div class="row"><dt>Dirección</dt><dd>Río Pánuco 213, Cuauhtémoc, 06500, CDMX · <a href="https://www.google.com/maps/search/?api=1&amp;query=El+Faro+Dorado+R%C3%ADo+P%C3%A1nuco+213+Cuauht%C3%A9moc+CDMX">Abrir en Google Maps</a></dd></div>
+<div class="row"><dt>Teléfono</dt><dd><a href="tel:+525555257891">55 5525 7891</a></dd></div>
+<div class="row"><dt>WhatsApp</dt><dd><a href="https://wa.me/525566114723?text=Hola%2C%20quiero%20hacer%20una%20reserva%20en%20El%20Faro%20Dorado">55 6611 4723</a></dd></div>
+</dl>
+<div class="cta"><a class="btn fill" href="https://wa.me/525566114723?text=Hola%2C%20quiero%20hacer%20una%20reserva%20en%20El%20Faro%20Dorado">Reservar por WhatsApp</a><a class="btn" style="color:var(--ink)" href="https://www.google.com/maps/search/?api=1&amp;query=El+Faro+Dorado+R%C3%ADo+P%C3%A1nuco+213+Cuauht%C3%A9moc+CDMX">Cómo llegar</a></div>
+</div><div class="map"><iframe src="https://www.google.com/maps?q=El+Faro+Dorado,+R%C3%ADo+P%C3%A1nuco+213,+Cuauht%C3%A9moc,+06500+CDMX&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de El Faro Dorado en Google Maps" allowfullscreen></iframe></div></div></section>
+
+<footer><div class="w"><div class="ig"><p class="eyebrow">Galería</p></div><div class="strip">
+<figure><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLeCNF2WbWjHXrEF6Fcm-5pabOItt7IP3TGd5gMRfyuClDfaILoNmmdPjXv6PPDcITNZ6hefl40IlkVwR2DBXNVRi4sYDq7jMp6tycosClLYnPh0P-yV-qxYXnwe2h9t5t5KhSt4p8a1gZs=w600-h600-p-k-no" alt="Torre de mariscos"></figure><figure><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLcxq1xdmbciaa3WqTSVroee_wREMyr8NA2kq1FMXXGMWtIUK6drc9DhGSH-7KIc4RyAoI2tKxaSjFqbNVSpYIeC5VhNVuspw7ewanhXcDfVqUZZaTA7wXuT8slpXPaBzbdjFxhLscLqE3CF=w600-h600-p-k-no" alt="Ostiones frescos"></figure><figure><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLcj39F9TjiGiDQL-mGW8ifqrcShEnuc5nB-ELUMDLMGRgKJvf8V07MPlOrfcvrbcPtWHzYPP8cSxL0AeUH3EjCn0Ro6zxN1N9G_9CYwJnjimKLu1IWT9PDVrQHnScTlo93Al1c9es92OQ1h=w600-h600-p-k-no" alt="Pulpo de El Faro Dorado"></figure><figure><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLcytAG2Y6NfBiHBKMQGS-Oq8sW4wiHFfM0djHZPDS8NvaJmZ9wrTQ0HBlH7VasvIB9hs87dyhPnWuvfqGutqtweuUO_JlmY4jYr5ibHqEwkjQRq8PxOR2LUwWPgZIiDIQC6KYMowg=w600-h600-p-k-no" alt="Pasta con camarones"></figure></div>
+<div class="cols"><div><div class="logo"><img src="https://lh3.googleusercontent.com/a-/ALV-UjXcxx8sSlXiProGX_Nzq7QCdIwNoCqos1UsmGcTwbiMcuEi0Ac=s400-p-k-no" alt="El Faro Dorado"></div><p>Río Pánuco 213, Cuauhtémoc<br>Ciudad de México</p></div>
+<div><h4>Horario</h4><ul><li>Lun – Sáb · 12:00 – 8:00 pm</li><li>Dom · 12:00 – 7:00 pm</li></ul></div>
+<div><h4>Visita</h4><ul><li><a href="menu/">Menú completo</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=El+Faro+Dorado+R%C3%ADo+P%C3%A1nuco+213+Cuauht%C3%A9moc+CDMX">Cómo llegar</a></li></ul></div>
+<div><h4>Reservas</h4><ul><li><a href="https://wa.me/525566114723?text=Hola%2C%20quiero%20hacer%20una%20reserva%20en%20El%20Faro%20Dorado">WhatsApp · 55 6611 4723</a></li><li><a href="tel:+525555257891">55 5525 7891</a></li></ul></div></div>
+<div class="legal"><span>© 2026 El Faro Dorado</span><span>Muestra de diseño · Fotos y reseñas de Google · Diseño: Matteo</span></div></div></footer>
+<div class="mbar"><a class="btn" href="tel:+525555257891" style="color:var(--ink)">Llamar</a><a class="btn fill" href="https://wa.me/525566114723?text=Hola%2C%20quiero%20hacer%20una%20reserva%20en%20El%20Faro%20Dorado">WhatsApp</a></div>
+
+</body></html>
