@@ -376,8 +376,9 @@ const col=(o,...nombres)=>{for(const n of nombres){const k=Object.keys(o).find(k
 const visible=o=>!/^no$/i.test(col(o,"mostrar"));
 async function pestana(nombre){
  const r=await fetch(`https://docs.google.com/spreadsheets/d/${HOJA_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(nombre)}`);
- if(!r.ok||!/csv/i.test(r.headers.get('content-type')||''))throw new Error('hoja');
- return objetos(csv(await r.text()));
+ const t=await r.text();
+ if(!r.ok||/html/i.test(r.headers.get('content-type')||'')||/^\s*</.test(t))throw new Error('hoja');
+ return objetos(csv(t));
 }
 async function cargarHoja(){
  const [sv,cb,pr]=await Promise.all([pestana("Servicios"),pestana("Combos"),pestana("Promociones").catch(()=>[])]);
