@@ -87,6 +87,19 @@ nav .btn{padding:11px 22px}
 .item p{color:var(--muted);font-size:15px;margin-top:4px}
 .item .meta{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:8px}
 .note{font-size:13.5px;color:var(--muted);margin-top:22px}
+.item .res{color:var(--brown);font-size:14.5px;margin-top:6px}
+.item .res b{font-weight:500;color:var(--gold)}
+.wa-note{font-size:12.5px;line-height:1.5;color:var(--muted);margin-top:12px}
+.wa-note.dark{color:#cbbcac}
+.combo .wa-note{margin-top:14px}
+.promo-x{background:var(--ivory);border:1px solid var(--gold);border-radius:18px;padding:30px 34px;margin-bottom:32px;display:flex;flex-direction:column}
+.promo-x .tag{align-self:flex-start;font-size:11px;letter-spacing:.22em;text-transform:uppercase;background:var(--gold);color:var(--ivory);padding:6px 12px;border-radius:20px;margin-bottom:14px}
+.promo-x h3{font-family:"Cormorant Garamond";font-size:30px;font-weight:500;line-height:1.1}
+.promo-x p{color:var(--muted);font-size:15px;margin-top:6px}
+.promo-x .vig{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.promo-x .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--nude);padding-top:18px;margin-top:18px}
+.promo-x .price{font-family:"Cormorant Garamond";font-size:34px;font-weight:600;color:var(--brown)}
+.promo-x .price small{font-size:14px;font-family:Jost;color:var(--muted);font-weight:300}
 /* paquetes */
 .packs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
 .packs div{background:var(--cream);border-radius:12px;padding:14px 16px;font-size:14px}
@@ -148,6 +161,8 @@ footer small{display:block;width:100%;margin-top:30px;font-size:12px;color:#7d6f
  .filo,.promos,.menu,.founder,.revs,.pol,.visit{padding:72px 0}
  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(250,246,240,.96);border-top:1px solid var(--nude)}
  .mbar .btn{flex:1;justify-content:center;padding:14px 10px}
+ .mbar{flex-wrap:wrap}
+ .mbar .wa-note{width:100%;margin:0;text-align:center;font-size:11.5px}
 }
 </style>
 </head>
@@ -165,6 +180,7 @@ footer small{display:block;width:100%;margin-top:30px;font-size:12px;color:#7d6f
   <h1>Realza tu belleza <em>natural.</em></h1>
   <p>Faciales, cejas y pestañas en un estudio privado de la Roma Norte. Técnicas cosméticas, aparatología estética y productos nobles para cuidar tu piel y destacar tu mirada.</p>
   <div class="cta"><a class="btn gold" href="#" data-wa>Reservar por WhatsApp</a><a class="btn line" href="#servicios">Ver servicios</a></div>
+  <p class="wa-note dark">Se pide un anticipo de $300 para confirmar tu cita, que se toma a cuenta del total.</p>
  </div>
  <figure><img src="img/retrato.jpg" alt="Resultado de lash lifting y cejas en Studio Cyndy">
   <div class="badge"><b>5.0 ★</b><small>95 reseñas en Google</small></div></figure>
@@ -183,6 +199,7 @@ footer small{display:block;width:100%;margin-top:30px;font-size:12px;color:#7d6f
 
 <section class="promos" id="promos"><div class="w">
  <div class="head"><p class="eyebrow">Promos todo el año</p><h2 class="serif">Nuestros favoritos</h2></div>
+ <div id="promos-extra"></div>
  <div class="combos" id="combos"></div>
 </div></section>
 
@@ -206,6 +223,7 @@ footer small{display:block;width:100%;margin-top:30px;font-size:12px;color:#7d6f
    <div><b>Laminado de cejas</b><small>Certificación</small></div>
   </div>
   <a class="btn gold" href="#" data-wa>Agenda con Cindi</a>
+  <p class="wa-note dark">Se pide un anticipo de $300 para confirmar tu cita, que se toma a cuenta del total.</p>
  </div>
 </div></section>
 
@@ -254,10 +272,11 @@ footer small{display:block;width:100%;margin-top:30px;font-size:12px;color:#7d6f
   <dl>
    <div><dt>Dirección</dt><dd>Valladolid 55, Roma Norte, Cuauhtémoc, CDMX<br><span style="color:var(--muted)">Estudio privado en segundo piso</span></dd></div>
    <div><dt>Horario</dt><dd>Lunes a sábado · 10:00 a 18:00<br>Domingo · Cerrado</dd></div>
-   <div><dt>Citas</dt><dd><a href="#" data-wa style="text-decoration:underline">WhatsApp Business</a> · Solo con cita</dd></div>
+   <div><dt>Citas</dt><dd><a href="#" data-wa style="text-decoration:underline">WhatsApp Business</a> · Solo con cita · Anticipo de $300</dd></div>
    <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/studiocyndy/" target="_blank" rel="noopener" style="text-decoration:underline">@studiocyndy</a></dd></div>
   </dl>
   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="btn fill" href="#" data-wa>Reservar</a><a class="btn" href="https://www.google.com/maps?cid=5557632541478206127" target="_blank" rel="noopener">Cómo llegar</a></div>
+  <p class="wa-note">Se pide un anticipo de $300 para confirmar tu cita, que se toma a cuenta del total.</p>
  </div>
  <iframe loading="lazy" src="https://www.google.com/maps?q=Studio+Cyndy,+Valladolid+55,+Roma+Norte,+CDMX&output=embed" title="Mapa de Studio Cyndy"></iframe>
 </div></section>
@@ -268,57 +287,110 @@ footer small{display:block;width:100%;margin-top:30px;font-size:12px;color:#7d6f
  <small>© 2026 Studio Cyndy · Cosmetología estética · Roma Norte, CDMX</small>
 </div></footer>
 
-<div class="mbar"><a class="btn" href="#servicios">Servicios</a><a class="btn fill" href="#" data-wa>Reservar</a></div>
+<div class="mbar"><p class="wa-note">Anticipo de $300 para confirmar tu cita</p><a class="btn" href="#servicios">Servicios</a><a class="btn fill" href="#" data-wa>Reservar</a></div>
 
 <script>
-/* ===== AQUÍ SE ACTUALIZAN PRECIOS Y PROMOS ===== */
+/* ===== PRECIOS Y PROMOS =====
+   Los servicios, combos y promociones se leen de la hoja de Google
+   "Studio Cyndy - Servicios y precios". Si la hoja no se puede leer,
+   la página usa la última copia que guardó o los datos de respaldo de abajo. */
 const WHATSAPP = "https://wa.me/message/L7YFA476HYA6N1";
-const COMBOS = [
- {img:"img/mirada.jpg", tag:"Más pedido", nombre:"Combo Mirada Perfecta", sub:"Korean Lash Lifting + Lami Brows", precio:"$1,600",
-  incluye:["Vapor de ozono","Limpieza y exfoliación","Laminado con cisteamina","Mascarilla revitalizante","Neutralizante","Botox, diseño y depilación","Henna y pigmento efecto rímel"]},
- {img:"img/domo-led.jpg", tag:"Experiencia completa", nombre:"Mirada Perfecta + Hydra Facial", sub:"Cejas, pestañas y piel en una sola visita", precio:"$2,000",
-  incluye:["Todo el Combo Mirada Perfecta","Hydra Facial","Limpieza profunda","Hidratación de la piel"]}
-];
-const SERVICIOS = {
- "Lash": {img:"img/pestanas.jpg", intro:"Pestañas elevadas desde la raíz, con un acabado natural que dura semanas.", items:[
-  ["Korean Lash Lifting + pigmento","Eleva y curva tus pestañas desde la raíz y les da color para un efecto de rímel natural.","$850","Nuestro servicio estrella"],
-  ["Lash Lifting Basic","Levantamiento de pestañas para abrir la mirada sin extensiones.","$700",""],
-  ["Lash Botox","Tratamiento que nutre y fortalece la fibra de la pestaña.","$200","Complemento"],
-  ["Pigmento efecto rímel","Color que intensifica tus pestañas.","$300","Complemento"],
-  ["Sérum Vitamina Studio Cyndy","Cuidado en casa para cejas y pestañas.","$400","Producto"]]},
- "Brows": {img:"img/cejas.jpg", intro:"Cejas definidas y peinadas, diseñadas para tu rostro.", items:[
-  ["Lami Brows + henna","Laminado que ordena y fija el vello, con henna para dar color y definición.","$850",""],
-  ["Laminado de cejas Basic","Cejas peinadas, con efecto de mayor volumen.","$700",""],
-  ["Henna Brows","Diseño y color que rellena y define tus cejas.","$450",""],
-  ["Depilación de cejas con cera","Diseño y limpieza de la forma de tu ceja.","$450",""],
-  ["Tinte / decoloración de cejas","Ajusta el tono de tus cejas a tu cabello y piel.","$450",""],
-  ["Brows Botox","Tratamiento que nutre y fortalece el vello de la ceja.","$200","Complemento"],
-  ["Microblading","Técnica pelo a pelo para cejas naturales y de larga duración.","$4,500","Ligera micropunción"],
-  ["Remoción de micropigmentación","","$3,000","Por sesión"]]},
- "Faciales": {img:"img/domo-led.jpg", intro:"Tratamientos para limpiar, hidratar y dar luminosidad a tu piel con aparatología estética.", items:[
-  ["Hydra Facial Premium","Nuestro facial más completo: hidrodermoabrasión, exfoliación, extracciones, radiofrecuencia, ultrasonido, electroporación, mascarilla y protección solar.","$1,800","90 min · Paquete 5 sesiones $6,000"],
-  ["Detox Anti-edad","Para piel madura: facial revitalizante, booster, reafirmación e hidratación profunda.","$1,500","60 min · Paquete 5 sesiones $5,000"],
-  ["Dermapen Microneedling","Tratamiento personalizado con booster: ácido hialurónico, péptidos, PDRN o BTX.","$1,100","60 min · Paquete 5 sesiones $4,500 · Ligera micropunción"],
-  ["Hollywood Peel","Luminosidad inmediata y efecto piel de porcelana: unifica el tono, minimiza poros y mejora la textura.","$999","60 min · Paquete 5 sesiones $4,000"],
-  ["Derma Glow","Para piel mixta, grasa o con tendencia acneica: limpieza, extracciones, alta frecuencia y mascarilla calmante.","$900","60 min · Paquete 5 sesiones $3,500"],
-  ["Limpieza Hydra Básica","Para todo tipo de piel: limpieza profunda, exfoliación, extracción, alta frecuencia y mascarilla hidratante.","$800","60 min · Paquete 5 sesiones $3,000"],
-  ["Baby Glow","Piel luminosa, uniforme e hidratada.","Consultar",""]]},
- "Complementarios": {img:"img/facial.jpg", intro:"Suma cualquiera de estos tratamientos para potenciar tus resultados.", items:[
-  ["Hydra Lips + henna","Labios hidratados con un toque de color.","$999",""],
-  ["Henna Lips","Color natural para tus labios.","$599",""],
-  ["Dermaplaning","Elimina células muertas y vello facial fino.","Consultar",""],
-  ["Drenaje linfático facial","Reduce inflamación y mejora la circulación.","Consultar",""],
-  ["Masaje craneofacial","Relajación para rostro y cabeza.","Consultar",""],
-  ["Mascarilla LED","Luz terapéutica según las necesidades de tu piel.","Consultar",""],
-  ["Cera: bozo / patilla / rostro","","$200 / $350 / $500",""]]}
+const HOJA_ID = "1VwRCHMewYg0fNbJN3Cko45CvKgvMM7Wcbpbkw5gEtNk";
+const AVISO_ANTICIPO = "Se pide un anticipo de $300 para confirmar tu cita, que se toma a cuenta del total.";
+
+const CATEGORIAS = {
+ "Lash": {img:"img/pestanas.jpg", intro:"Pestañas elevadas desde la raíz, con un acabado natural que dura semanas."},
+ "Brows": {img:"img/cejas.jpg", intro:"Cejas definidas y peinadas, diseñadas para tu rostro."},
+ "Faciales": {img:"img/domo-led.jpg", intro:"Tratamientos para limpiar, hidratar y dar luminosidad a tu piel con aparatología estética."},
+ "Complementarios": {img:"img/facial.jpg", intro:"Suma cualquiera de estos tratamientos para potenciar tus resultados."}
+};
+const FOTOS_COMBOS = ["img/mirada.jpg","img/domo-led.jpg","img/lash.jpg","img/lifting.jpg","img/retrato2.jpg"];
+
+/* Respaldo: copia de la hoja al 15 de diciembre de 2026 */
+const RESPALDO = {
+ combos: [
+  {tag:"Más pedido", nombre:"Combo Mirada Perfecta", sub:"Korean Lash Lifting + Lami Brows", precio:"$1,600",
+   incluye:["Vapor de ozono","Limpieza y exfoliación","Laminado con cisteamina","Mascarilla revitalizante","Neutralizante","Botox, diseño y depilación","Henna y pigmento efecto rímel"]},
+  {tag:"Experiencia completa", nombre:"Mirada Perfecta + Hydra Facial", sub:"Cejas, pestañas y piel en una sola visita", precio:"$2,000",
+   incluye:["Todo el Combo Mirada Perfecta","Hydra Facial","Limpieza profunda","Hidratación de la piel"]}
+ ],
+ promos: [],
+ servicios: [
+  ["Lash","Korean Lash Lifting + pigmento","Eleva y curva tus pestañas desde la raíz y les da color para un efecto de rímel natural.","Pestañas más largas y curvas desde la raíz, sin rímel. Dura aprox. 6 a 8 semanas.","$850","","","Nuestro servicio estrella"],
+  ["Lash","Lash Lifting Basic","Levantamiento de pestañas para abrir la mirada sin extensiones.","Mirada más abierta con tus propias pestañas. Dura aprox. 6 a 8 semanas.","$700","","",""],
+  ["Lash","Lash Botox","Tratamiento que nutre y fortalece la fibra de la pestaña.","Pestañas más suaves, brillantes y resistentes.","$200","","","Complemento"],
+  ["Lash","Pigmento efecto rímel","Color que intensifica tus pestañas.","Pestañas más oscuras y definidas, como con rímel.","$300","","","Complemento"],
+  ["Lash","Sérum Vitamina Studio Cyndy","Cuidado en casa para cejas y pestañas.","Cejas y pestañas más fuertes con el uso diario.","$400","","","Producto"],
+  ["Brows","Lami Brows + henna","Laminado que ordena y fija el vello, con henna para dar color y definición.","Cejas peinadas, más pobladas y definidas. Dura aprox. 4 a 6 semanas.","$850","","",""],
+  ["Brows","Laminado de cejas Basic","Cejas peinadas, con efecto de mayor volumen.","Cejas ordenadas y con más volumen. Dura aprox. 4 a 6 semanas.","$700","","",""],
+  ["Brows","Henna Brows","Diseño y color que rellena y define tus cejas.","Cejas rellenas y definidas. El color dura aprox. 1 a 2 semanas en la piel y más en el vello.","$450","","",""],
+  ["Brows","Depilación de cejas con cera","Diseño y limpieza de la forma de tu ceja.","Ceja limpia y con forma definida por aprox. 3 a 4 semanas.","$450","","",""],
+  ["Brows","Tinte / decoloración de cejas","Ajusta el tono de tus cejas a tu cabello y piel.","Cejas en armonía con el tono de tu cabello y tu piel.","$450","","",""],
+  ["Brows","Brows Botox","Tratamiento que nutre y fortalece el vello de la ceja.","Vello más suave, brillante y fácil de peinar.","$200","","","Complemento"],
+  ["Brows","Microblading","Técnica pelo a pelo para cejas naturales y de larga duración.","Cejas pobladas de aspecto natural que duran aprox. 12 a 18 meses, con retoque.","$4,500","","","Ligera micropunción"],
+  ["Brows","Remoción de micropigmentación","Tratamiento para aclarar o retirar una micropigmentación anterior.","Aclara la micropigmentación anterior. El número de sesiones depende de cada caso.","$3,000","","","Por sesión"],
+  ["Faciales","Hydra Facial Premium","Nuestro facial más completo: hidrodermoabrasión, exfoliación, extracciones, radiofrecuencia, ultrasonido, electroporación, mascarilla y protección solar.","Piel limpia, hidratada y luminosa desde la primera sesión.","$1,800","90 min","$6,000",""],
+  ["Faciales","Detox Anti-edad","Para piel madura: facial revitalizante, booster, reafirmación e hidratación profunda.","Piel más firme, hidratada y con aspecto descansado.","$1,500","60 min","$5,000",""],
+  ["Faciales","Dermapen Microneedling","Tratamiento personalizado con booster: ácido hialurónico, péptidos, PDRN o BTX.","Mejor textura y luminosidad. Los resultados aumentan con cada sesión.","$1,100","60 min","$4,500","Ligera micropunción"],
+  ["Faciales","Hollywood Peel","Luminosidad inmediata y efecto piel de porcelana: unifica el tono, minimiza poros y mejora la textura.","Piel más uniforme y luminosa al terminar la sesión.","$999","60 min","$4,000",""],
+  ["Faciales","Derma Glow","Para piel mixta, grasa o con tendencia acneica: limpieza, extracciones, alta frecuencia y mascarilla calmante.","Piel más limpia y con menos brillo, con mejores resultados en sesiones constantes.","$900","60 min","$3,500",""],
+  ["Faciales","Limpieza Hydra Básica","Para todo tipo de piel: limpieza profunda, exfoliación, extracción, alta frecuencia y mascarilla hidratante.","Poros limpios y piel fresca e hidratada.","$800","60 min","$3,000",""],
+  ["Faciales","Baby Glow","Piel luminosa, uniforme e hidratada.","Piel suave y con brillo natural.","","","",""],
+  ["Complementarios","Hydra Lips + henna","Labios hidratados con un toque de color.","Labios suaves, hidratados y con color natural.","$999","","",""],
+  ["Complementarios","Henna Lips","Color natural para tus labios.","Labios con un color más uniforme.","$599","","",""],
+  ["Complementarios","Dermaplaning","Elimina células muertas y vello facial fino.","Piel más lisa, y el maquillaje se aplica mejor.","","","",""],
+  ["Complementarios","Drenaje linfático facial","Reduce inflamación y mejora la circulación.","Rostro menos inflamado y con aspecto descansado.","","","",""],
+  ["Complementarios","Masaje craneofacial","Relajación para rostro y cabeza.","Relajación y menos tensión en rostro y cabeza.","","","",""],
+  ["Complementarios","Mascarilla LED","Luz terapéutica según las necesidades de tu piel.","Piel más calmada y luminosa.","","","",""],
+  ["Complementarios","Cera: bozo","Depilación con cera del bozo.","Piel sin vello por aprox. 3 a 4 semanas.","$200","","",""],
+  ["Complementarios","Cera: patilla","Depilación con cera de la patilla.","Piel sin vello por aprox. 3 a 4 semanas.","$350","","",""],
+  ["Complementarios","Cera: rostro","Depilación con cera de todo el rostro.","Piel sin vello por aprox. 3 a 4 semanas.","$500","","",""]
+ ].map(([cat,nombre,desc,res,precio,dur,paquete,nota])=>({cat,nombre,desc,res,precio,dur,paquete,nota}))
 };
 /* ================================================ */
+
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dinero=v=>{v=String(v||"").trim();return /^\d+(\.\d+)?$/.test(v)?"$"+Number(v).toLocaleString("es-MX"):v};
+const aviso=(extra="")=>`<p class="wa-note${extra}">${esc(AVISO_ANTICIPO)}</p>`;
+let tabActual=null;
+
+function pintar(d){
+ document.getElementById('promos-extra').innerHTML=(d.promos||[]).map(p=>`<article class="promo-x"><span class="tag">Promoción</span><h3>${esc(p.nombre)}</h3>${p.desc?`<p>${esc(p.desc)}</p>`:''}${p.vigencia?`<p class="vig">Válida hasta ${esc(p.vigencia)}</p>`:''}<div class="foot">${p.precio?`<span class="price">${esc(p.precio)} <small>MXN</small></span>`:'<span></span>'}<a class="btn fill" href="${WHATSAPP}" target="_blank" rel="noopener">Reservar</a></div>${aviso()}</article>`).join('');
+ document.getElementById('combos').innerHTML=d.combos.map((c,i)=>`<article class="combo"><img src="${FOTOS_COMBOS[i%FOTOS_COMBOS.length]}" alt="${esc(c.nombre)}"><div class="in">${c.tag?`<span class="tag">${esc(c.tag)}</span>`:''}<h3>${esc(c.nombre)}</h3>${c.sub?`<p class="sub">${esc(c.sub)}</p>`:''}<ul>${c.incluye.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="foot"><span class="price">${esc(c.precio||'Consultar')} ${c.precio?'<small>MXN</small>':''}</span><a class="btn fill" href="${WHATSAPP}" target="_blank" rel="noopener">Reservar</a></div>${aviso()}</div></article>`).join('');
+ const grupos={};
+ Object.keys(CATEGORIAS).forEach(k=>grupos[k]=[]);
+ d.servicios.forEach(s=>{(grupos[s.cat]=grupos[s.cat]||[]).push(s)});
+ const keys=Object.keys(grupos).filter(k=>grupos[k].length);
+ if(!keys.includes(tabActual)) tabActual=keys[0];
+ document.getElementById('tabs').innerHTML=keys.map(k=>`<button class="${k===tabActual?'on':''}" data-k="${esc(k)}">${esc(k)}</button>`).join('');
+ document.getElementById('cats').innerHTML=keys.map(k=>{const c=CATEGORIAS[k]||{img:"img/facial.jpg",intro:""};return `<div class="cat ${k===tabActual?'on':''}" data-k="${esc(k)}"><figure><img src="${c.img}" alt="${esc(k)}"></figure><div>${c.intro?`<p class="intro">${esc(c.intro)}</p>`:''}${grupos[k].map(s=>{const meta=[s.dur,s.paquete?`Paquete 5 sesiones ${s.paquete}`:'',s.nota].filter(Boolean).join(' · ');return `<div class="item"><div class="row"><h4>${esc(s.nombre)}</h4><span class="pr">${esc(s.precio||'Consultar')}</span></div>${s.desc?`<p>${esc(s.desc)}</p>`:''}${s.res?`<p class="res"><b>Resultado:</b> ${esc(s.res)}</p>`:''}${meta?`<div class="meta">${esc(meta)}</div>`:''}</div>`}).join('')}</div></div>`}).join('');
+}
+
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=WHATSAPP;a.target="_blank";a.rel="noopener"});
-document.getElementById('combos').innerHTML=COMBOS.map(c=>`<article class="combo"><img src="${c.img}" alt="${c.nombre}"><div class="in"><span class="tag">${c.tag}</span><h3>${c.nombre}</h3><p class="sub">${c.sub}</p><ul>${c.incluye.map(i=>`<li>${i}</li>`).join('')}</ul><div class="foot"><span class="price">${c.precio} <small>MXN</small></span><a class="btn fill" href="${WHATSAPP}" target="_blank" rel="noopener">Reservar</a></div></div></article>`).join('');
-const keys=Object.keys(SERVICIOS);
-document.getElementById('tabs').innerHTML=keys.map((k,i)=>`<button class="${i?'':'on'}" data-k="${k}">${k}</button>`).join('');
-document.getElementById('cats').innerHTML=keys.map((k,i)=>{const s=SERVICIOS[k];return `<div class="cat ${i?'':'on'}" data-k="${k}"><figure><img src="${s.img}" alt="${k}"></figure><div><p class="intro">${s.intro}</p>${s.items.map(([n,d,p,m])=>`<div class="item"><div class="row"><h4>${n}</h4><span class="pr">${p}</span></div>${d?`<p>${d}</p>`:''}${m?`<div class="meta">${m}</div>`:''}</div>`).join('')}</div></div>`}).join('');
-document.getElementById('tabs').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;document.querySelectorAll('#tabs button,.cat').forEach(x=>x.classList.toggle('on',x.dataset.k===k))});
+document.getElementById('tabs').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;tabActual=k;document.querySelectorAll('#tabs button,.cat').forEach(x=>x.classList.toggle('on',x.dataset.k===k))});
+
+/* Lectura de la hoja de Google */
+function csv(t){const filas=[];let f=[],v="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){v+='"';i++}else q=false}else v+=c}else if(c=='"')q=true;else if(c==','){f.push(v);v=""}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;f.push(v);filas.push(f);f=[];v=""}else v+=c}if(v||f.length){f.push(v);filas.push(f)}return filas}
+function objetos(filas){const h=(filas[0]||[]).map(x=>x.trim().toLowerCase());return filas.slice(1).map(r=>{const o={};h.forEach((k,i)=>o[k]=(r[i]||"").trim());return o})}
+const col=(o,...nombres)=>{for(const n of nombres){const k=Object.keys(o).find(k=>k.startsWith(n));if(k&&o[k])return o[k]}return ""};
+const visible=o=>!/^no$/i.test(col(o,"mostrar"));
+async function pestana(nombre){
+ const r=await fetch(`https://docs.google.com/spreadsheets/d/${HOJA_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(nombre)}`);
+ if(!r.ok||!/csv/i.test(r.headers.get('content-type')||''))throw new Error('hoja');
+ return objetos(csv(await r.text()));
+}
+async function cargarHoja(){
+ const [sv,cb,pr]=await Promise.all([pestana("Servicios"),pestana("Combos"),pestana("Promociones").catch(()=>[])]);
+ const servicios=sv.filter(o=>col(o,"servicio")&&visible(o)).map(o=>({cat:col(o,"categor")||"Complementarios",nombre:col(o,"servicio"),desc:col(o,"descrip"),res:col(o,"resultado"),precio:dinero(col(o,"precio")),dur:col(o,"duraci"),paquete:dinero(col(o,"paquete")),nota:/pendiente/i.test(col(o,"nota"))?"":col(o,"nota")}));
+ const combos=cb.filter(o=>col(o,"combo")&&visible(o)).map(o=>({nombre:col(o,"combo"),tag:col(o,"etiqueta"),sub:col(o,"subt"),precio:dinero(col(o,"precio")),incluye:col(o,"qu").split(";").map(x=>x.trim()).filter(Boolean)}));
+ const promos=pr.filter(o=>col(o,"promoci")&&/^s/i.test(col(o,"mostrar"))).map(o=>({nombre:col(o,"promoci"),desc:col(o,"descrip"),precio:dinero(col(o,"precio")),vigencia:col(o,"válida","valida")}));
+ if(!servicios.length)throw new Error('vacía');
+ return {servicios,combos,promos};
+}
+let guardado=null;
+try{guardado=JSON.parse(localStorage.getItem('cyndy-hoja-v1'))}catch(e){}
+pintar(guardado&&guardado.servicios&&guardado.servicios.length?guardado:RESPALDO);
+cargarHoja().then(d=>{pintar(d);try{localStorage.setItem('cyndy-hoja-v1',JSON.stringify(d))}catch(e){}}).catch(()=>{});
 </script>
 </body>
 </html>
