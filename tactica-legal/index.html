@@ -263,7 +263,7 @@ var WA='525539209431';
 function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
 document.querySelectorAll('[data-wa]').forEach(function(a){a.href=wa(a.getAttribute('data-wa'));a.target='_blank';a.rel='noopener'});
 var mb=document.querySelector('.menu-btn'),mn=document.getElementById('mnav');
-mb.addEventListener('click',function(){var on=!mn.classList.contains('on');mn.classList.toggle('on',on);mb.setAttribute('aria-expanded',on);mb.setAttribute('aria-label',on?'Cerrar menú':'Abrir menú')});
+mb.addEventListener('click',function(){var on=!mn.classList.contains('on');mn.style.top=document.querySelector('header.top').getBoundingClientRect().bottom+'px';mn.classList.toggle('on',on);mb.setAttribute('aria-expanded',on);mb.setAttribute('aria-label',on?'Cerrar menú':'Abrir menú')});
 mn.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mn.classList.remove('on');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir menú')})});
 var D=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 var n;try{n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Mexico_City'}))}catch(e){n=new Date()}
