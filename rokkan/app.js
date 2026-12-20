@@ -184,7 +184,7 @@ $('rkm-prev').addEventListener('click',()=>pintaM(mI-1));
 $('rkm-next').addEventListener('click',()=>pintaM(mI+1));
 $('rkm-arm').addEventListener('click',()=>{const s=$('rkm-s'),o=!s.classList.contains('open');abre(s,o);$('rkm-arm').textContent=o?'Armar el plato':'Separar ingredientes';});
 $('rkm-s').addEventListener('click',()=>$('rkm-arm').click());
-$('rkm-op').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pintaM(mI,b.dataset.v);});
+$('rkm-op').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pintaM(mI,b.dataset.v);const n=$('rkm-op').querySelector('.on');if(n)n.focus();});
 addEventListener('keydown',e=>{if($('rkm').hidden)return;if(e.key==='Escape')cierraM();else if(e.key==='ArrowRight')pintaM(mI+1);else if(e.key==='ArrowLeft')pintaM(mI-1);else if(e.key==='Tab'){const f=[...$('rkm').querySelectorAll('button')].filter(b=>b.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
 
 /* ---------- carta ---------- */

@@ -276,7 +276,7 @@ masagoR:(F,o)=>many(pts(F,o.n||190,.9),([x,y])=>bead(x,y)),
 /* nigiri */
 arrozN:(F,o)=>many(o.xs,x=>SH(x+2,12,30,7,.35)+P(`M${x-27},4 C${x-28},-14 ${x+28},-14 ${x+27},4 C${x+18},12 ${x-18},12 ${x-27},4Z`,u('rice'))+grains(x,-2,24,9,60)),
 topN:(F,o)=>{const k=o.k;return many(o.xs,(x,i)=>{
-  if(k==='tamago')return G(T(x,-12),cube(0,0,58,'#ffe27a','#f5c234','#dca21c',.32,''));
+  if(k==='tamago')return slab(x,-12,-4,60,22,'#ffd84a','#d99a1c',0,0,.4)+P(`M${x-26},${-14} h52 M${x-26},${-8} h52`,'none',K('rgba(190,120,20,.45)',1));
   if(k==='camaron')return G(T(x,-12,-4,1.25),shr(0,0,0,1.6));
   if(k==='pulpo')return slab(x,-11,-4,60,20,u('octo'),'#7c2238',0)+P(`M${x-29},${-19} c8,4 16,-4 24,0 s16,-4 34,0`,'none',K('#9a2d48',3,RC));
   if(k==='masago')return many(cl(x,-14,80,22,7),([a,b])=>bead(a,b));
@@ -418,7 +418,7 @@ const piece=(x,y,Rr,c,i)=>{let s=SH(6,Rr*.92,Rr*1.1,Rr*.26,.42);const side=c.o==
   if(c.cap){const col=c.cap;s+=P(`M${f(x-Rr-2)},${f(y-2)} A${Rr+3},${Rr+3} 0 0 1 ${f(x+Rr+2)},${f(y-2)} L${f(x+Rr-6)},${f(y-1)} A${Rr-6},${Rr-6} 0 0 0 ${f(x-Rr+6)},${f(y-1)}Z`,col);}
   if(c.d){for(let k=0;k<(c.d==='masago'?34:14);k++){const a=rnd()*6.283,d=Rr*rr(.7,.95);s+=c.d==='masago'?C(x+Math.cos(a)*d,y+Math.sin(a)*d,1.6,'#ff7a1f'):c.d==='kakiage'?C(x+Math.cos(a)*d,y-Math.abs(Math.sin(a))*d,2.2,'#eebc5c'):`<ellipse cx="${f(x+Math.cos(a)*d)}" cy="${f(y+Math.sin(a)*d)}" rx="2" ry="1" fill="${rnd()<.3?'#2b2622':'#f3e3bd'}" transform="rotate(${Math.round(rr(0,180))} ${f(x+Math.cos(a)*d)} ${f(y+Math.sin(a)*d)})"/>`;}}
   return s+E(x-Rr*.45,y-Rr*.5,Rr*.28,Rr*.12,'rgba(255,255,255,.35)');};
-const finRoll=(c)=>{const Rr=c.big?31:27,n=c.big?6:7,sp=c.big?56:46;const lay=[];for(let i=0;i<n;i++)lay.push([-(n-1)*sp/2+i*sp,(i%2?3:-3)]);
+const finRoll=(c)=>{const Rr=c.big?29:25,n=c.big?5:7,sp=c.big?58:42;const lay=[];for(let i=0;i<n;i++)lay.push([-(n-1)*sp/2+i*sp,(i%2?3:-3)]);
   let s='';for(let i=n-1;i>=0;i--){const [x,y]=lay[i];s+=piece(x,y,Rr,c,i);}if(c.s){const[col,hl]=SAU[c.s];s+=G(`translate(0,${f(-Rr*.45)})`,zz({t:'r',w:(n-1)*sp/2+Rr*.4,h:Rr*.42},col,hl,3,n*2-1,1));}return s;};
 /* recetas */
 const DR=new Set(['salmonT','atunT','unagiT','mangoT','aguacateT']);
