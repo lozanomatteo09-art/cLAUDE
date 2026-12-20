@@ -24,7 +24,10 @@ header.top .w{display:flex;align-items:center;justify-content:space-between;heig
 .navl a{text-decoration:none;color:var(--soft)}
 .navl a:hover{color:var(--ink)}
 .navl .tel{color:var(--ink);font-weight:600}
-.menu-btn{display:none;font:inherit;font-size:15px;background:none;border:1px solid var(--rule);padding:7px 14px;color:var(--ink)}
+.menu-btn{display:none;position:relative;width:44px;height:44px;background:none;border:0;cursor:pointer;margin-right:-10px}
+.menu-btn i{position:absolute;left:11px;right:11px;height:2px;background:var(--ink);border-radius:1px;transition:transform .25s,opacity .2s}
+.menu-btn i:nth-child(1){top:15px}.menu-btn i:nth-child(2){top:21px}.menu-btn i:nth-child(3){top:27px}
+.menu-btn[aria-expanded=true] i:nth-child(1){transform:translateY(6px) rotate(45deg)}.menu-btn[aria-expanded=true] i:nth-child(2){opacity:0}.menu-btn[aria-expanded=true] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .mnav{display:none}
 /* inicio */
 .intro{padding:72px 0 64px;border-bottom:1px solid var(--rule)}
@@ -137,7 +140,7 @@ footer a{color:var(--soft)}
 <header class="top"><div class="w">
  <a class="logo" href="#inicio"><b>Táctica Legal</b><span>Despacho Jurídico, S.C.</span></a>
  <nav class="navl" aria-label="Principal"><a href="#materias">Materias</a><a href="#consulta">Consulta</a><a href="#oficina">Oficina</a><a class="tel" href="tel:+525539209431">55 3920 9431</a></nav>
- <button class="menu-btn" aria-expanded="false" aria-controls="mnav">Menú</button>
+ <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
 </div></header>
 <nav class="mnav" id="mnav" aria-label="Menú"><a href="#materias">Materias</a><a href="#despacho">El despacho</a><a href="#consulta">Pedir una consulta</a><a href="#preguntas">Preguntas</a><a href="#oficina">Dirección y horario</a></nav>
 
@@ -238,8 +241,8 @@ var WA='525539209431';
 function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
 document.querySelectorAll('[data-wa]').forEach(function(a){a.href=wa(a.getAttribute('data-wa'));a.target='_blank';a.rel='noopener'});
 var mb=document.querySelector('.menu-btn'),mn=document.getElementById('mnav');
-mb.addEventListener('click',function(){var on=!mn.classList.contains('on');mn.classList.toggle('on',on);mb.setAttribute('aria-expanded',on);mb.textContent=on?'Cerrar':'Menú'});
-mn.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mn.classList.remove('on');mb.setAttribute('aria-expanded','false');mb.textContent='Menú'})});
+mb.addEventListener('click',function(){var on=!mn.classList.contains('on');mn.classList.toggle('on',on);mb.setAttribute('aria-expanded',on);mb.setAttribute('aria-label',on?'Cerrar menú':'Abrir menú')});
+mn.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mn.classList.remove('on');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir menú')})});
 var D=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 var n;try{n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Mexico_City'}))}catch(e){n=new Date()}
 var d=n.getDay(),x=n.getHours()+n.getMinutes()/60,o=d!==0&&x>=8&&x<19,now=document.getElementById('now');
