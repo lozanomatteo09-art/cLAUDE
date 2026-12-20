@@ -140,75 +140,52 @@ setInterval(pintaCasas,60000);
 $('ftel').innerHTML=SUC.map(s=>`<li>${esc(s.n)} · ${esc(s.tel)}</li>`).join('');
 
 /* ---------- dentro del plato ---------- */
-const Y0=430,CX=200;
-let seed=7;
-const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
-const E=(rx,ry,fill,st,sw,dx=0,dy=0)=>`<ellipse cx="${CX+dx}" cy="${Y0+dy}" rx="${rx}" ry="${ry}" fill="${fill}"${st?` stroke="${st}" stroke-width="${sw||1}"`:''}/>`;
-const scatter=(n,rx,ry,f,ox=0)=>{let o='';for(let i=0;i<n;i++){const a=rnd()*Math.PI*2,r=Math.sqrt(rnd());o+=f(ox+Math.cos(a)*r*rx,Math.sin(a)*r*ry);}return o;};
-const D={
-  caldo:()=>E(118,24,'url(#gCaldo)','#f2c879',1)+E(84,14,'rgba(255,240,200,.16)'),
-  fideos:()=>{let o='';for(let k=-4;k<=4;k++){const yy=k*4.4,w=Math.round(100*Math.sqrt(1-(yy/22)**2)/14)*14;let d=`M${CX-w},${Y0+yy}`;for(let x=-w;x<w;x+=14)d+=` q7,${k%2?-5:5} 14,0`;o+=`<path d="${d}" fill="none" stroke="#f3dc9b" stroke-width="3" stroke-linecap="round"/>`;}return o;},
-  chashu:()=>[[-40,-2],[30,4]].map(([x,y])=>E(46,15,'#7b3f22','#c27a4b',2,x,y)+`<path d="M${CX+x-30},${Y0+y} q30,-7 60,0" stroke="#e0a774" stroke-width="2" fill="none" opacity=".7"/>`).join(''),
-  huevo:()=>[[-55,-4],[55,2]].map(([x,y])=>E(26,12,'#f7f1e4','#fff',1,x,y)+E(13,6.5,'#f0a227',0,0,x,y)).join(''),
-  naruto:()=>E(24,9,'#fbf6ee','#f4c3cf',1,10,-2)+`<path d="M${CX+2},${Y0-2} q8,-6 16,0 q-6,5 -12,0 q4,-3 7,0" stroke="#e86a8d" stroke-width="2.2" fill="none"/>`,
-  elote:()=>scatter(22,40,10,(x,y)=>`<rect x="${(CX+x-4).toFixed(1)}" y="${(Y0+y-3.5).toFixed(1)}" width="8" height="7" rx="2.5" fill="#f5c542" stroke="#d99d1c" stroke-width=".6"/>`,-60),
-  negi:()=>scatter(16,90,17,(x,y)=>`<ellipse cx="${(CX+x).toFixed(1)}" cy="${(Y0+y).toFixed(1)}" rx="5" ry="2.6" fill="none" stroke="#8cc56b" stroke-width="2"/>`),
-  rayu:()=>scatter(14,95,18,(x,y)=>`<ellipse cx="${(CX+x).toFixed(1)}" cy="${(Y0+y).toFixed(1)}" rx="4" ry="2" fill="#e0412b"/>`)+`<path d="M${CX-30},${Y0-6} c20,-12 30,8 52,-4 c12,-6 20,4 30,0" stroke="#e0412b" stroke-width="1.4" fill="none"/>`,
-  arroz:()=>E(112,23,'#f4f0e8','#fff',1)+scatter(60,100,19,(x,y)=>`<ellipse cx="${(CX+x).toFixed(1)}" cy="${(Y0+y).toFixed(1)}" rx="2.8" ry="1.3" fill="#dcd5c8"/>`),
-  atun:()=>[[-60,0],[-25,6],[10,-2]].map(([x,y])=>E(26,10,'#b52a38','#d8505c',1.2,x,y)).join(''),
-  salmon:()=>[[30,-6],[62,4],[-5,10]].map(([x,y])=>E(26,10,'#f08a4b','#ffb07a',1.2,x,y)+`<path d="M${CX+x-18},${Y0+y-2} l36,3 M${CX+x-16},${Y0+y+3} l30,2" stroke="#fde0c8" stroke-width="1.4"/>`).join(''),
-  pulpo:()=>[[-70,-10],[78,-8]].map(([x,y])=>E(22,9,'#f6ebe6','#8e2f45',4,x,y)+E(4,2,'#8e2f45',0,0,x-8,y)+E(4,2,'#8e2f45',0,0,x+8,y)).join(''),
-  camaron:()=>[[-30,-6],[40,6]].map(([x,y])=>`<path d="M${CX+x-22},${Y0+y} a22,12 0 1,1 30,8" fill="none" stroke="#f5874f" stroke-width="9" stroke-linecap="round"/><path d="M${CX+x-22},${Y0+y} a22,12 0 1,1 30,8" fill="none" stroke="#fff2e6" stroke-width="2" stroke-dasharray="3 6"/>`).join(''),
-  tamago:()=>[[-82,8],[84,10]].map(([x,y])=>`<rect x="${CX+x-16}" y="${Y0+y-7}" width="32" height="14" rx="2" fill="#f6cf4a" stroke="#e0a91f"/>`).join(''),
-  kani:()=>[[-10,-8],[20,8]].map(([x,y])=>`<rect x="${CX+x-30}" y="${Y0+y-4}" width="60" height="8" rx="4" fill="#fbf4ee"/><rect x="${CX+x-30}" y="${Y0+y-4}" width="60" height="3.5" rx="1.75" fill="#e2453a"/>`).join(''),
-  masago:()=>scatter(70,26,8,(x,y)=>`<circle cx="${(CX+x).toFixed(1)}" cy="${(Y0+y).toFixed(1)}" r="1.9" fill="#ff7a1f"/>`,5),
-  salsa:()=>`<path d="M${CX-90},${Y0-4} c20,-14 30,12 50,0 s30,-12 50,0 s30,12 50,0 s25,-10 30,-2" stroke="#6a3519" stroke-width="3.2" fill="none" stroke-linecap="round"/>`,
-  nori:()=>`<rect x="${CX-46}" y="${Y0-30}" width="92" height="56" rx="44" ry="26" fill="#f6f2ea" stroke="#1c2a1f" stroke-width="7"/>`+scatter(40,36,18,(x,y)=>`<ellipse cx="${(CX+x).toFixed(1)}" cy="${(Y0-2+y).toFixed(1)}" rx="2.6" ry="1.2" fill="#ddd5c6"/>`),
-  pepino:()=>[[-14,-4],[14,4]].map(([x,y])=>`<rect x="${CX+x-36}" y="${Y0+y-5}" width="72" height="10" rx="5" fill="#9fd07d" stroke="#3f7a3a" stroke-width="2"/>`).join(''),
-  queso:()=>`<rect x="${CX-42}" y="${Y0-8}" width="84" height="16" rx="5" fill="#fffdf6" stroke="#e8e1d1"/>`,
-  aguacate:()=>`<path d="M${CX-80},${Y0+6} c30,-26 130,-26 160,0 c-30,10 -130,10 -160,0z" fill="#b6d36a" stroke="#4f7d2b" stroke-width="3"/>`,
-  mango:()=>`<path d="M${CX-76},${Y0+4} c30,-22 122,-22 152,0 c-30,9 -122,9 -152,0z" fill="#f7b733" stroke="#e5951a" stroke-width="1.5"/>`,
-  salmonR:()=>`<path d="M${CX-74},${Y0+4} c30,-22 118,-22 148,0 c-30,9 -118,9 -148,0z" fill="#f08a4b"/>`+[-40,-10,20,48].map(x=>`<path d="M${CX+x},${Y0-10} l10,16" stroke="#fde0c8" stroke-width="1.6"/>`).join(''),
-  atunR:()=>`<path d="M${CX-70},${Y0+4} c30,-21 110,-21 140,0 c-30,9 -110,9 -140,0z" fill="#b52a38" stroke="#d8505c" stroke-width="1"/>`
-};
-const tazon=`<path d="M58,${Y0} C58,${Y0+92} 120,${Y0+128} 200,${Y0+128} C280,${Y0+128} 342,${Y0+92} 342,${Y0}" fill="#16130f" stroke="rgba(242,236,226,.45)" stroke-width="1.2"/><path d="M80,${Y0+40} C110,${Y0+96} 290,${Y0+96} 320,${Y0+40}" fill="none" stroke="rgba(226,88,58,.55)" stroke-width="1"/><ellipse cx="200" cy="${Y0+134}" rx="54" ry="9" fill="#100e0c" stroke="rgba(242,236,226,.3)"/>`+E(142,30,'#0f0d0b','rgba(242,236,226,.6)',1.2);
-const plato=`<path d="M40,${Y0+16} L360,${Y0+16} L384,${Y0+52} L16,${Y0+52} Z" fill="#26231f" stroke="rgba(242,236,226,.4)"/><path d="M16,${Y0+52} L384,${Y0+52} L384,${Y0+60} L16,${Y0+60} Z" fill="#141210"/>`;
-const PLATOS=[
-  {n:'Ramen',p:'$209',d:'Caldo del sabor que elija, fideos, chashu, naruto, nitamago, elote, negi y rayu.',base:tazon,ly:[['caldo','Caldo lento'],['fideos','Fideos'],['chashu','Chashu de cerdo'],['huevo','Nitamago'],['naruto','Naruto'],['elote','Elote'],['negi','Negi'],['rayu','Rayu']]},
-  {n:'Rokkan roll',p:'$159',d:'Queso crema y pepino por dentro; atún, salmón, mango, aguacate y salsa de tamarindo por fuera.',base:plato,ly:[['nori','Arroz y nori'],['pepino','Pepino'],['queso','Queso crema'],['aguacate','Aguacate'],['mango','Mango'],['salmonR','Salmón'],['atunR','Atún'],['salsa','Salsa de tamarindo']]},
-  {n:'Chirashi',p:'$299',d:'300 g de arroz sushi con atún, salmón, pulpo, camarón, tamago, kanikama, masago y salsa de la casa.',base:tazon,ly:[['arroz','Arroz sushi'],['atun','Atún'],['salmon','Salmón'],['pulpo','Pulpo'],['camaron','Camarón'],['tamago','Tamago'],['kani','Kanikama'],['masago','Masago'],['salsa','Salsa de la casa']]}
-];
-const RX={caldo:118,fideos:100,chashu:86,huevo:81,naruto:34,elote:100,negi:95,rayu:100,arroz:112,atun:86,salmon:88,pulpo:100,camaron:72,tamago:100,kani:52,masago:31,salsa:100,nori:50,pepino:50,queso:42,aguacate:80,mango:76,salmonR:74,atunR:70};
-let abierto=false;
+document.body.insertAdjacentHTML('afterbegin',RK.defs());
+const ITEMS=CARTA.flatMap(([cat,,its])=>its.map(([n,p,d,o])=>({n,p,d,o,cat})));
+const OPS=it=>{if(Array.isArray(it.o))return it.o.map(x=>x[0]);const t=(typeof it.o==='string'?it.o:'')||(/Elija[^:]*:/.test(it.d)?it.d:'');const m=t.match(/Elija[^:]*:\s*(.+)$/);return m?m[1].replace(/\.$/,'').split(/,\s*/):[];};
+const vOf=l=>l?l.split(' (')[0]:undefined;
+const abre=(el,v)=>{el.classList.toggle('open',v);};
+const anima=el=>{abre(el,false);requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>abre(el,true),RM?0:160)));};
+let iH=0,visto=false;
 const dibuja=i=>{
-  seed=7+i;
-  const P=PLATOS[i],n=P.ly.length,gap=Math.min(48,350/(n-1));
-  let g='',l='';
-  P.ly.forEach(([k,nom],j)=>{
-    const dy=j?-Math.round(j*gap)-14:0,y=Y0+dy;
-    g+=`<g class="ly" style="--i:${j};--dy:${dy}px">${D[k]()}</g>`;
-    const x1=CX+(RX[k]||90)+10;
-    l+=`<g class="lb" style="--i:${j}"><line x1="${x1}" y1="${y}" x2="366" y2="${y}"/><circle cx="${x1}" cy="${y}" r="2.6"/><text class="n" x="374" y="${y-9}">${String(j+1).padStart(2,'0')}</text><text x="374" y="${y+13}">${esc(nom)}</text></g>`;
-  });
-  $('stage').innerHTML=`<svg viewBox="0 0 560 620" aria-hidden="true"><defs><radialGradient id="gCaldo" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#f3c776"/><stop offset="1" stop-color="#b9772f"/></radialGradient></defs>${P.base}${g}${l}</svg><span class="hint" id="hint"></span>`;
-  $('stage').setAttribute('aria-label',`${P.n}: ${P.ly.map(x=>x[1]).join(', ')}`);
-  $('dinfo').innerHTML=`<div class="nl"><h3>${esc(P.n)}</h3><span class="dots"></span><span class="pr">${esc(P.p)}</span></div><p>${esc(P.d)}</p><div class="dacc"><a class="btn" href="#carta">Ver en la carta</a><button class="btn" type="button" id="armar">Separar ingredientes</button></div>`;
-  $('armar').addEventListener('click',()=>toggle());
+  iH=i;const [n,p,d]=FIRMA[i];
+  $('stage').innerHTML=RK.svg(n)+'<span class="hint" id="hint"></span>';
+  $('stage').setAttribute('aria-label',`${n}: ${RK.capas(n).join(', ')}`);
+  $('dinfo').innerHTML=`<div class="nl"><h3>${esc(n)}</h3><span class="dots"></span><span class="pr">${esc(p)}</span></div><p>${esc(d)}</p><div class="dacc"><button class="btn" type="button" id="armar">Separar ingredientes</button><a class="btn" href="#carta">Ver la carta completa</a></div>`;
+  $('armar').addEventListener('click',()=>{visto=true;toggle();});
   [...$('dtabs').children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i);});
+  txtA();
 };
-const toggle=v=>{
-  abierto=v===undefined?!abierto:v;
-  $('stage').classList.toggle('open',abierto);
-  const a=$('armar');if(a)a.textContent=abierto?'Armar el plato':'Separar ingredientes';
-  const h=$('hint');if(h)h.textContent=abierto?'Toque para armar':'Toque para separar';
-};
-$('dtabs').innerHTML=PLATOS.map((p,i)=>`<button type="button" data-i="${i}">${esc(p.n)}</button>`).join('');
-let visto=false;
-$('dtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;visto=true;dibuja(+b.dataset.i);toggle(false);requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>toggle(true),RM?0:120)));});
+const txtA=()=>{const o=$('stage').classList.contains('open'),a=$('armar'),h=$('hint');if(a)a.textContent=o?'Armar el plato':'Separar ingredientes';if(h)h.textContent=o?'Toque para armar':'Toque para separar';};
+const toggle=v=>{abre($('stage'),v===undefined?!$('stage').classList.contains('open'):v);txtA();};
+$('dtabs').innerHTML=FIRMA.map(([n],i)=>`<button type="button" data-i="${i}">${esc(n.replace(' · Spicy',''))}</button>`).join('');
+$('dtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;visto=true;dibuja(+b.dataset.i);anima($('stage'));setTimeout(txtA,RM?0:200);});
 $('stage').addEventListener('click',()=>{visto=true;toggle();});
-dibuja(0);toggle(false);
-const stObs=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting&&!visto){visto=true;setTimeout(()=>toggle(true),RM?0:400);stObs.disconnect();}},{threshold:.45});
+dibuja(0);
+const stObs=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting&&!visto){visto=true;setTimeout(()=>toggle(true),RM?0:350);stObs.disconnect();}},{threshold:.4});
 stObs.observe($('stage'));
+
+/* ventana "cómo se arma" */
+let mI=0,mV,mFoco=null;
+const pintaM=(i,v)=>{
+  mI=(i+ITEMS.length)%ITEMS.length;const it=ITEMS[mI],ops=OPS(it);mV=v??ops[0];
+  $('rkm-c').textContent=it.cat;$('rkm-t').textContent=it.n;$('rkm-p').textContent=it.p;
+  $('rkm-d').textContent=it.d;
+  $('rkm-op').innerHTML=ops.length>1?ops.map(o=>`<button type="button" class="${o===mV?'on':''}" data-v="${esc(o)}" aria-pressed="${o===mV}">${esc(o)}</button>`).join(''):'';
+  $('rkm-s').innerHTML=RK.svg(it.n,vOf(mV));
+  $('rkm-s').setAttribute('aria-label',`${it.n}: ${RK.capas(it.n,vOf(mV)).join(', ')}`);
+  anima($('rkm-s'));$('rkm-arm').textContent='Armar el plato';
+};
+const abreM=(i,btn)=>{mFoco=btn||document.activeElement;const m=$('rkm');m.hidden=false;document.documentElement.classList.add('lock');pintaM(i);requestAnimationFrame(()=>m.classList.add('on'));$('rkm-x').focus();};
+const cierraM=()=>{const m=$('rkm');if(m.hidden)return;m.classList.remove('on');document.documentElement.classList.remove('lock');setTimeout(()=>{m.hidden=true;$('rkm-s').innerHTML='';},RM?0:250);if(mFoco&&mFoco.focus)mFoco.focus();};
+$('rkm-x').addEventListener('click',cierraM);
+$('rkm').addEventListener('click',e=>{if(e.target===$('rkm'))cierraM();});
+$('rkm-prev').addEventListener('click',()=>pintaM(mI-1));
+$('rkm-next').addEventListener('click',()=>pintaM(mI+1));
+$('rkm-arm').addEventListener('click',()=>{const s=$('rkm-s'),o=!s.classList.contains('open');abre(s,o);$('rkm-arm').textContent=o?'Armar el plato':'Separar ingredientes';});
+$('rkm-s').addEventListener('click',()=>$('rkm-arm').click());
+$('rkm-op').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pintaM(mI,b.dataset.v);});
+addEventListener('keydown',e=>{if($('rkm').hidden)return;if(e.key==='Escape')cierraM();else if(e.key==='ArrowRight')pintaM(mI+1);else if(e.key==='ArrowLeft')pintaM(mI-1);else if(e.key==='Tab'){const f=[...$('rkm').querySelectorAll('button')].filter(b=>b.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
 
 /* ---------- carta ---------- */
 const sinAc=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -216,8 +193,9 @@ const favs=new Set(FIRMA.map(f=>f[0]));
 const hot=t=>/spicy|picante|rayu|jalape/i.test(t);
 const opt=o=>!o?'':Array.isArray(o)?`<p class="op">${o.map(([a,b])=>`${esc(a)} <b>${esc(b)}</b>`).join(' &nbsp;·&nbsp; ')}</p>`:`<p class="op">${esc(o)}</p>`;
 $('tabs').innerHTML=CARTA.map(([n],i)=>`<button type="button" data-c="${i}">${esc(n)}</button>`).join('');
-$('cats').innerHTML=CARTA.map(([n,jp,its],i)=>`<section class="cat" id="cat${i}"><div class="ch"><span class="jp">${esc(jp)}</span><h2>${esc(n)}</h2></div><div class="items">${its.map(([a,p,d,o])=>{const t=[a,d,Array.isArray(o)?o.map(x=>x[0]).join(' '):(o||'')].join(' ');return `<div class="it" data-t="${esc(sinAc(t))}"><div class="nl"><h3>${esc(a)}${favs.has(a)?'<span class="mk">Favorito</span>':''}${hot(a+' '+d)?'<span class="mk hot">Picante</span>':''}</h3><span class="dots"></span><span class="pr">${esc(p)}</span></div><p>${esc(d)}</p>${opt(o)}</div>`;}).join('')}</div></section>`).join('');
+$('cats').innerHTML=CARTA.map(([n,jp,its],i)=>`<section class="cat" id="cat${i}"><div class="ch"><span class="jp">${esc(jp)}</span><h2>${esc(n)}</h2></div><div class="items">${its.map(([a,p,d,o])=>{const t=[a,d,Array.isArray(o)?o.map(x=>x[0]).join(' '):(o||'')].join(' ');return `<div class="it" data-t="${esc(sinAc(t))}"><div class="nl"><h3>${esc(a)}${favs.has(a)?'<span class="mk">Favorito</span>':''}${hot(a+' '+d)?'<span class="mk hot">Picante</span>':''}</h3><span class="dots"></span><span class="pr">${esc(p)}</span></div><p>${esc(d)}</p>${opt(o)}<button type="button" class="arma" data-k="${ITEMS.findIndex(x=>x.n===a)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 13l7 3.5 7-3.5M3 9.5l7 3.5 7-3.5M10 3L3 6.5 10 10l7-3.5z"/></svg>Cómo se arma</button></div>`;}).join('')}</div></section>`).join('');
 const cats=[...document.querySelectorAll('.cat')];
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.arma');if(b)abreM(+b.dataset.k,b);});
 const tabBtns=[...document.querySelectorAll('#tabs button')];
 const filtra=()=>{
   const q=sinAc($('q').value.trim());

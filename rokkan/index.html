@@ -109,17 +109,52 @@ section{padding:120px 0}
 .dinfo h3{font-size:30px;font-weight:500}
 .dinfo p{color:var(--muted);font-size:15px;margin-top:8px}
 .dacc{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
-.stage{position:relative;background:radial-gradient(60% 55% at 40% 62%,rgba(226,88,58,.10),transparent 70%),var(--bg2);border:1px solid var(--line);aspect-ratio:56/62;width:100%;cursor:pointer}
+.stage{position:relative;background:radial-gradient(60% 50% at 38% 70%,rgba(226,88,58,.10),transparent 70%),var(--bg2);border:1px solid var(--line);aspect-ratio:600/660;width:100%;cursor:pointer;overflow:hidden}
 .stage svg{width:100%;height:100%;display:block}
 .stage .hint{position:absolute;left:20px;bottom:16px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);pointer-events:none}
-.ly{transition:transform .8s var(--ease);transition-delay:calc(var(--i)*25ms)}
-.open .ly{transform:translateY(var(--dy));transition-duration:1s;transition-delay:calc(var(--i)*85ms)}
-.lb{opacity:0;transition:opacity .3s}
-.open .lb{opacity:1;transition:opacity .7s;transition-delay:calc(.45s + var(--i)*85ms)}
-.lb text{font-family:var(--serif);font-size:21px;fill:var(--ink)}
-.lb text.n{font-family:var(--sans);font-size:11px;letter-spacing:.18em;fill:var(--accent)}
-.lb line{stroke:rgba(242,236,226,.35);stroke-width:1;stroke-dasharray:2 4}
-.lb circle{fill:var(--accent)}
+.rksvg .ly{transition:transform .75s cubic-bezier(.6,0,.3,1) calc((12 - var(--i))*40ms)}
+.open .rksvg .ly{transform:translateY(var(--dy));transition:transform 1.15s cubic-bezier(.22,1,.36,1) calc(var(--i)*95ms)}
+.open .rksvg .bob{animation:rkbob 4.6s ease-in-out calc(1.5s - var(--i)*.55s) infinite}
+@keyframes rkbob{50%{transform:translateY(-4px)}}
+.rksvg .lb{opacity:0;transition:opacity .2s}
+.open .rksvg .lb{opacity:1;transition:opacity .6s calc(.55s + var(--i)*95ms)}
+.rksvg .ln{fill:none;stroke:rgba(242,236,226,.38);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .2s}
+.open .rksvg .ln{stroke-dashoffset:0;transition:stroke-dashoffset .7s calc(.6s + var(--i)*95ms)}
+.rksvg .lb circle{fill:var(--accent)}
+.rksvg text.t{font-family:var(--serif);font-size:24px;fill:var(--ink)}
+.rksvg text.n{font-family:var(--sans);font-size:11px;letter-spacing:.2em;fill:var(--accent)}
+.rksvg .steam{transition:opacity .6s .9s}
+.rksvg .steam path{opacity:0;animation:rkst 3.8s ease-in-out calc(var(--s)*1.25s) infinite}
+.open .rksvg .steam{opacity:0;transition:opacity .25s}
+@keyframes rkst{0%{opacity:0;transform:translateY(14px)}35%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+.rksvg.hf .ly{opacity:0;transition:transform .7s cubic-bezier(.55,0,.75,.2) calc((12 - var(--i))*35ms),opacity .25s calc(.5s + (12 - var(--i))*35ms)}
+.open .rksvg.hf .ly{opacity:1;transition:transform 1.15s cubic-bezier(.22,1,.36,1) calc(.2s + var(--i)*95ms),opacity .3s calc(.1s + var(--i)*60ms)}
+.rksvg .fin{transition:opacity .5s .8s,transform .6s .8s cubic-bezier(.22,1,.36,1)}
+.open .rksvg .fin{opacity:0;transform:translateY(14px);transition:opacity .35s,transform .4s}
+@media (prefers-reduced-motion:reduce){.rksvg *{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+.arma{display:inline-flex;align-items:center;gap:9px;margin-top:14px;min-height:40px;padding:0 15px;border:1px solid rgba(226,88,58,.55);background:none;color:var(--ink);font:400 11.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s}
+.arma:hover{background:rgba(226,88,58,.12);border-color:var(--accent)}
+.arma svg{width:16px;height:16px;fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linejoin:round}
+html.lock,html.lock body{overflow:hidden}
+.rkm{position:fixed;inset:0;z-index:90;background:rgba(8,7,6,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .25s}
+.rkm[hidden]{display:none}
+.rkm.on{opacity:1}
+.rkm-in{position:relative;width:min(540px,100%);max-height:100%;overflow:auto;background:var(--bg);border:1px solid var(--line);padding:26px 24px 18px;transform:translateY(14px);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.rkm.on .rkm-in{transform:none}
+.rkm-c{font:400 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+.rkm-in h3{font-size:30px;font-weight:500}
+.rkm-d{color:var(--muted);font-size:15px;margin-top:6px;padding-right:8px}
+.rkm-x{position:absolute;right:8px;top:6px;width:44px;height:44px;background:none;border:0;color:var(--soft);font:300 32px/1 var(--sans);cursor:pointer}
+.rkm-x:hover{color:var(--ink)}
+.rkm-op{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.rkm-op:empty{display:none}
+.rkm-op button{min-height:36px;padding:0 13px;border:1px solid var(--line);background:none;color:var(--soft);font:400 11.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.rkm-op button.on{border-color:var(--ink);color:var(--ink);background:rgba(242,236,226,.06)}
+.rkm .stage{margin-top:16px}
+.rkm-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
+.rkm-nav .lk{background:none;border:0;color:var(--muted);font:400 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;min-height:44px;padding:0 4px;cursor:pointer}
+.rkm-nav .lk:hover{color:var(--ink)}
+@media (max-width:600px){.rkm{padding:0}.rkm-in{width:100%;height:100%;max-height:none;border:0;padding:22px 16px 14px}.rkm-in h3{font-size:26px}.rkm-nav .btn{padding:0 16px}}
 
 /* galería */
 .gal{padding:0;border-bottom:1px solid var(--line)}
@@ -370,7 +405,7 @@ body.vc #carta{display:block}
       <div class="rv">
         <span class="jp">解剖 · DENTRO DEL PLATO</span>
         <h2>Todo lo que lleva, <em>capa por capa.</em></h2>
-        <p class="lead">Elija un platillo y vea cómo se separa cada ingrediente. Toque el dibujo para armarlo otra vez.</p>
+        <p class="lead">Elija un platillo y vea cómo se separa cada ingrediente. En la carta, cada platillo tiene su botón «Cómo se arma».</p>
         <div class="dtabs" id="dtabs"></div>
         <div class="dinfo" id="dinfo"></div>
       </div>
@@ -542,6 +577,18 @@ body.vc #carta{display:block}
 
 <div class="mbar"><a class="btn" href="#carta">La carta</a><a class="btn fill" href="#reservar">Reservar</a></div>
 
+<div class="rkm" id="rkm" role="dialog" aria-modal="true" aria-labelledby="rkm-t" hidden>
+  <div class="rkm-in">
+    <button class="rkm-x" id="rkm-x" type="button" aria-label="Cerrar">&times;</button>
+    <p class="rkm-c" id="rkm-c"></p>
+    <div class="nl"><h3 id="rkm-t"></h3><span class="dots"></span><span class="pr" id="rkm-p"></span></div>
+    <p class="rkm-d" id="rkm-d"></p>
+    <div class="rkm-op" id="rkm-op"></div>
+    <div class="stage" id="rkm-s" role="img"></div>
+    <div class="rkm-nav"><button class="lk" type="button" id="rkm-prev">&lsaquo; Anterior</button><button class="btn" type="button" id="rkm-arm">Armar el plato</button><button class="lk" type="button" id="rkm-next">Siguiente &rsaquo;</button></div>
+  </div>
+</div>
+<script src="platos.js"></script>
 <script src="app.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
