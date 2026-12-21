@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--hero:#3b1e23;--foot:#2b1519;--cream:#f5ece7;--paper:#fcf8f6;--ink:#26191b;--muted:#6f6062;--acc:#b4473b;--accl:#e89a8c;--eyeb:#dcbcae;--line:rgba(0,0,0,.12)}
+:root{--hero:#3b1e23;--foot:#2b1519;--cream:#f5ece7;--paper:#fcf8f6;--ink:#26191b;--muted:#6f6062;--acc:#b4473b;--btn:#b4473b;--herot:#f5ece7;--heroe:#dcbcae;--herol:rgba(255,255,255,.18);--bandb:#3b1e23;--bandt:#fff;--bandl:rgba(255,255,255,.25);--star:#e89a8c;--accl:#e89a8c;--eyeb:#dcbcae;--line:rgba(0,0,0,.12)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--paper);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}img{display:block;width:100%;height:100%;object-fit:cover;background:#ddd}
@@ -13,21 +13,21 @@ a{color:inherit;text-decoration:none}img{display:block;width:100%;height:100%;ob
 .demo{background:#111;color:#eee;font-size:12px;text-align:center;padding:7px 12px;letter-spacing:.02em}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 28px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1.5px solid currentColor;text-align:center}
-.btn.fill{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.fill{background:var(--btn);border-color:var(--btn);color:#fff}
 nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
 nav .w{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
 .logo{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;font-style:italic;color:var(--acc);line-height:1}
 .links{display:flex;align-items:center;gap:32px;font-size:14px;color:var(--muted)}
 .links .btn{height:42px;padding:0 22px;font-size:12px}
-.hero{background:var(--hero);color:var(--cream)}
+.hero{background:var(--hero);color:var(--herot)}
 .hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:80px;padding-bottom:80px}
-.hero .eyebrow{color:var(--eyeb);margin-bottom:22px}
+.hero .eyebrow{color:var(--heroe);margin-bottom:22px}
 .hero h1{font-size:clamp(42px,5.6vw,72px);line-height:1.03;margin-bottom:24px}
 .hero p{font-size:17px;opacity:.85;max-width:450px;margin-bottom:36px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero .btn.line{color:var(--cream)}
+.hero .btn.line{color:var(--herot)}
 .hero figure{border-radius:28px;overflow:hidden;aspect-ratio:4/5}
-.meta{display:flex;gap:28px;margin-top:40px;padding-top:28px;border-top:1px solid rgba(255,255,255,.18);font-size:14px;opacity:.9}
+.meta{display:flex;gap:28px;margin-top:40px;padding-top:28px;border-top:1px solid var(--herol);font-size:14px;opacity:.9}
 .meta b{display:block;font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;line-height:1.1}
 section{padding:110px 0}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
@@ -37,17 +37,17 @@ h2{font-size:clamp(34px,4.2vw,54px);line-height:1.06;margin-bottom:22px}
 .lead{color:var(--muted);font-size:17px;max-width:470px;margin-bottom:30px}
 .menu{background:var(--cream)}
 .menu .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}
-.menu figure{border-radius:28px;overflow:hidden;aspect-ratio:4/5;position:sticky;top:110px}
+.menu figure{border-radius:28px;overflow:hidden;aspect-ratio:4/5;position:sticky;top:110px}.pasos{list-style:none;margin:6px 0 8px}.pasos li{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:20px 0;border-top:1px solid var(--line)}.pasos b{font:600 26px/1.1 'Cormorant Garamond',serif;color:var(--acc);grid-row:span 2}.pasos h3{font:600 22px/1.2 'Cormorant Garamond',serif}.pasos p{color:var(--muted);font-size:15px}
 .item{display:flex;justify-content:space-between;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
 .item h3{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;line-height:1.15;margin-bottom:4px}
 .item p{color:var(--muted);font-size:15px}
 .item .pr{font-weight:700;white-space:nowrap;padding-top:4px}
 .cat{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin:34px 0 4px}.cat:first-of-type{margin-top:8px}
 .menu .note{margin-top:28px;font-size:14px;color:var(--muted)}
-.band{background:var(--acc);color:#fff;padding:96px 0}
+.band{background:var(--bandb);color:var(--bandt);padding:96px 0}
 .band .eyebrow{opacity:.85;margin-bottom:28px;text-align:center}
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.quote{border-top:1px solid rgba(255,255,255,.35);padding-top:24px}
+.quotes{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}.quote:first-child p{font-size:clamp(26px,2.9vw,36px);line-height:1.18}.st{color:var(--star);letter-spacing:3px;font-size:14px;margin-bottom:14px}
+.quote{border-top:1px solid var(--bandl);padding-top:24px}
 .quote p{font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1.28;font-weight:500;margin-bottom:18px}
 .quote span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
 .score{text-align:center;margin-top:56px;font-size:15px;opacity:.9}
@@ -62,6 +62,7 @@ footer .eyebrow{color:var(--eyeb);margin-bottom:22px}
 .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:64px}
 .strip figure{border-radius:18px;overflow:hidden;aspect-ratio:1}
 .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;font-size:14px}
+.logo:has(.lgi){display:flex;align-items:center;gap:12px}.lgi{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}.lgp{width:110px;height:110px}
 .cols .logo{font-size:46px;margin-bottom:16px;color:var(--accl)}
 .cols h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--eyeb);margin-bottom:14px}
 .cols li{list-style:none;margin-bottom:8px}
@@ -82,8 +83,28 @@ footer .eyebrow{color:var(--eyeb);margin-bottom:22px}
  body{padding-bottom:76px}
  .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);z-index:6}
  .mbar .btn{flex:1;height:48px;padding:0 12px}
-}</style></head><body>
-<div class="demo">MUESTRA DE DISEÑO PARA SANTINO POLANCO · Preparada por Matteo · No es el sitio oficial del negocio</div>
+}</style><!--pulido--><meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:title" content="Santino Polanco · Cocina italiana · Polanco"><meta property="og:description" content="Pizza al horno, pastas hechas en casa y ensaladas frescas en una terraza cubierta en el corazón de Polanco."><meta property="og:url" content="https://muestras-web-ay2.pages.dev/santino-polanco/"><meta property="og:image" content="https://lh3.googleusercontent.com/grass-cs/AABkmLcKoPPbnM4ZeqCFGLC_AeGo9MtzDLtZQEcMwSJtLY2V1zvdKYSv06SbwyUlaoi9JVbOmksJHdu16xRaONv34U9bPjsAVhdderh0ZfUSTfaDzfZzBcofXVxQ_ppThOMN1YXnXJqAC8RmXZWq=s4800-w1200"><meta name="twitter:card" content="summary_large_image"><style>
+html{scroll-behavior:smooth}section,.band{scroll-margin-top:84px}
+h1,h2{text-wrap:balance}p{text-wrap:pretty}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accl,var(--gold2,#e2bb7c));outline-offset:3px;border-radius:6px}
+.ahora{display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-size:14px;font-weight:600}
+.ahora:before{content:"";width:8px;height:8px;border-radius:50%;background:#e0a63c}.ahora.si:before{background:#45b873}
+.visit .row.hoy dd{font-weight:700}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:860px){
+ .hero .w{padding-top:0!important;gap:28px!important;padding-bottom:44px!important}
+ .hero figure{order:-1;margin:0 -24px;border-radius:0!important;aspect-ratio:5/4!important}
+ .hero h1{font-size:clamp(34px,9.6vw,44px)!important;margin-bottom:16px!important}
+ .hero .eyebrow{font-size:11px;letter-spacing:.13em;margin-bottom:14px!important}
+ .hero p:not(.eyebrow){font-size:16px;margin-bottom:0!important}
+ .hero .cta{display:none}
+ .hero .meta{margin-top:24px;padding-top:20px}
+ .hero .hlogo{display:none}
+ section{padding:60px 0!important}.band{padding:60px 0!important}
+ .logo{font-size:26px}
+}
+</style><!--/pulido--></head><body>
+<div class="demo">Muestra de diseño · No es el sitio oficial del negocio</div>
 <nav><div class="w"><a href="#" class="logo">santino</a><div class="links"><a href="#menu">Menú</a><a href="#nosotros">Nosotros</a><a href="#visitanos">Visítanos</a><a class="btn fill" href="tel:+525611132673">Reservar</a></div></div></nav>
 <header class="hero"><div class="w"><div>
 <p class="eyebrow">Cocina italiana · Polanco</p>
@@ -103,7 +124,7 @@ footer .eyebrow{color:var(--eyeb);margin-bottom:22px}
 <div class="band"><div class="w"><p class="eyebrow">Lo que dicen nuestros clientes</p><div class="quotes"><div class="quote"><p>“Mi experiencia favorita en todo mi viaje a la CDMX: un restaurante precioso con gran ambiente, menú variado y gran calidad.”</p><span>Reseña en Google</span></div><div class="quote"><p>“Comimos en la terraza cubierta. El servicio fue excepcional y las pizzas y ensaladas se veían increíbles.”</p><span>Reseña en Google</span></div><div class="quote"><p>“Gran calidad y porciones; volveremos a probar más del menú.”</p><span>Reseña en Google</span></div></div>
 <div class="score"><b>4.6 de 5</b>con 3,670 reseñas en Google</div></div></div>
 <section class="visit" id="visitanos"><div class="w split"><div>
-<p class="eyebrow">Visítanos</p><h2 class="serif">Te esperamos en la Polanco.</h2>
+<p class="eyebrow">Visítanos</p><h2 class="serif">Te esperamos en Polanco.</h2>
 <dl class="rows"><div class="row"><dt>Lunes</dt><dd>12:00 pm – 12:00 am</dd></div><div class="row"><dt>Martes a sábado</dt><dd>12:00 pm – 2:00 am</dd></div><div class="row"><dt>Domingo</dt><dd>12:00 pm – 12:00 am</dd></div><div class="row"><dt>Dirección</dt><dd>Av. Pdte. Masaryk 178, Polanco, Miguel Hidalgo, CDMX · <a href="https://www.google.com/maps/search/?api=1&amp;query=Santino%20Polanco&amp;query_place_id=ChIJ3QrC9f8B0oUR3rkvW67lrMU" target="_blank" rel="noopener">Abrir en Google Maps</a></dd></div><div class="row"><dt>Teléfono</dt><dd><a href="tel:+525611132673">56 1113 2673</a></dd></div></dl>
 <div class="cta"><a class="btn fill" href="tel:+525611132673">Reservar por teléfono</a><a class="btn" style="color:var(--ink)" href="https://www.google.com/maps/search/?api=1&amp;query=Santino%20Polanco&amp;query_place_id=ChIJ3QrC9f8B0oUR3rkvW67lrMU" target="_blank" rel="noopener">Cómo llegar</a></div>
 </div><figure><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLfmkaHalIRfbwjYYyPa5MGfWUu3jpm8AebM44kRMGoYbqKRtKrJ0d1Z1tEWe87TB2GsAZjy2G4L2Xb0O_4S_A8i9Ihnao7eTEfCsDuZKMlF4_yDztz0suZiDDJ4v5rYXXqjzhfJ5nclzguA=s4800-w1200" alt="Santino Polanco" loading="lazy"></figure></div></section>
@@ -112,6 +133,27 @@ footer .eyebrow{color:var(--eyeb);margin-bottom:22px}
 <div><h4>Horario</h4><ul><li>Lunes · 12:00 pm – 12:00 am</li><li>Martes a sábado · 12:00 pm – 2:00 am</li><li>Domingo · 12:00 pm – 12:00 am</li></ul></div>
 <div><h4>Visita</h4><ul><li><a href="#menu">Menú</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Santino%20Polanco&amp;query_place_id=ChIJ3QrC9f8B0oUR3rkvW67lrMU" target="_blank" rel="noopener">Cómo llegar</a></li></ul></div>
 <div><h4>Reservas</h4><ul><li><a href="tel:+525611132673">Llamar</a></li><li><a href="tel:+525611132673">56 1113 2673</a></li></ul></div></div>
-<div class="legal"><span>© 2026 Santino Polanco</span><span>Muestra de diseño · Fotos y reseñas de Google</span></div></div></footer>
+<div class="legal"><span>© 2026 Santino Polanco</span><span>Muestra preparada por Matteo · Fotos y reseñas de Google</span></div></div></footer>
 <div class="mbar"><a class="btn" href="#menu" style="color:var(--ink)">Ver menú</a><a class="btn fill" href="tel:+525611132673">Reservar</a></div>
-</body></html>
+<!--pulido--><script>
+(()=>{const D=['domingo','lunes','martes','miercoles','jueves','viernes','sabado'],
+n=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),W=[[],[],[],[],[],[],[]],
+filas=[...document.querySelectorAll('.visit .row')].map(r=>({r,t:n([...r.children].map(c=>c.textContent).join(' '))}));
+let hay=false;
+filas.forEach(f=>{const T=f.t,H=[...T.matchAll(/(\d{1,2}):(\d\d)\s*(am|pm)?\s*[–-]\s*(\d{1,2}):(\d\d)\s*(am|pm)/g)];
+ let d=[];if(/todos los dias/.test(T))d=[0,1,2,3,4,5,6];else{const k=T.split(/\d/)[0],re=new RegExp('('+D.join('|')+')(?:\\s+a\\s+('+D.join('|')+'))?','g');
+  for(const m of k.matchAll(re)){let a=D.indexOf(m[1]),b=m[2]?D.indexOf(m[2]):a;for(;;a=(a+1)%7){d.push(a);if(a===b)break}}}
+ f.d=d;if(!d.length||!H.length)return;hay=true;
+ const x=(h,m,p)=>(h%12+(p==='pm'?12:0))*60+ +m;
+ H.forEach(m=>{let b=x(+m[4],m[5],m[6]),a=x(+m[1],m[2],m[3]||m[6]);if(!m[3]&&a>=b)a-=720;if(b<=a)b+=1440;d.forEach(i=>W[i].push([a,b]))})});
+if(!hay)return;
+const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Mexico_City',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23',month:'numeric',day:'numeric'}).formatToParts(new Date()).map(q=>[q.type,q.value])),
+h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),t=+p.hour*60+ +p.minute;
+filas.forEach(f=>{if(f.d.includes(h)&&f.r.querySelector('dt'))f.r.classList.add('hoy')});
+if(['12-24','12-25','12-31','1-1'].includes(p.month+'-'+p.day))return;
+const F=v=>{v%=1440;const H=Math.floor(v/60);return(H%12||12)+':'+String(v%60).padStart(2,'0')+(H<12?' am':' pm')};
+const ab=W[h].find(([a,b])=>t>=a&&t<b)||W[(h+6)%7].map(([a,b])=>[a-1440,b-1440]).find(([a,b])=>t>=a&&t<b);
+let s;if(ab)s='Abierto ahora · cierra a las '+F(ab[1]+1440);else for(let i=0;i<8&&!s;i++){const g=W[(h+i)%7].map(q=>q[0]).filter(a=>i||a>t).sort((a,b)=>a-b)[0];
+ if(g!=null)s='Cerrado · abre '+(i?i===1?'mañana':'el '+['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][(h+i)%7]:'hoy')+' a las '+F(g)}
+const m=document.querySelector('.hero .meta');if(m&&s){const e=document.createElement('div');e.className='ahora'+(ab?' si':'');e.textContent=s.replace('las 1:','la 1:');m.after(e)}})()
+</script><!--/pulido--></body></html>

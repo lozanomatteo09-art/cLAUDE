@@ -1,13 +1,79 @@
-{"slug":"dientico","nombre":"Dientico Consultorio Dental","logo_texto":"dientico","tipo":"cita","paleta":"rosa","fuente":"dmserif",
-"eyebrow":"Consultorio dental · Coapa, Coyoacán","colonia":"Coapa",
-"h1":"Tu dentista de confianza en Coapa.",
-"intro":"Atención cercana y profesional con la Dra. Janeth. Te explicamos cada paso de tu tratamiento, con precios justos y un consultorio cómodo y tranquilo.",
-"nosotros_eyebrow":"Nosotros","nosotros_titulo":"Un consultorio pensado para que te sientas en confianza.",
-"nosotros_texto":"En Dientico respetamos tus tiempos y te acompañamos en cada cita. La Dra. Janeth te atiende personalmente, te explica todo el proceso y busca que cada visita se sienta más tranquila. También atendemos urgencias.",
-"rating":"5.0","num_resenas":"55","meta2":["1 a 1","atención personal de la doctora"],
-"fotos":["img/consultorio.jpg","img/doctora.jpg","img/recepcion.jpg","img/sala.jpg","img/escalera.jpg"],
-"sin_menu_texto":"Consultas, valoraciones, tratamientos y urgencias dentales. Escríbenos por WhatsApp y te contamos qué tratamiento necesitas y su precio.",
-"resenas":[["Excelente servicio, súper profesional y precios accesibles.","Reseña en Google"],["Me gustó mucho la atención, estaba buscando una dentista de cabecera y creo que ya la encontré; además los precios no están caros.","Reseña en Google"],["Llegué por una urgencia y fui atendido con mucho profesionalismo, el consultorio es muy agradable. Los precios me parecieron justos y me explicaron todo el proceso.","Reseña en Google"]],
-"horario":[["Lunes, martes, miércoles y viernes","10:00 am – 2:00 pm · 5:00 – 7:00 pm"],["Jueves","10:00 am – 2:00 pm"],["Sábado","10:00 am – 3:00 pm"],["Domingo","Cerrado"]],
-"direccion":"Av. Alfredo V. Bonfil 25, Presidentes Ejidales 1ra Secc, Coapa, Coyoacán, CDMX","telefono":"56 4365 4310","whatsapp":"56 4365 4310",
-"maps_url":"https://www.google.com/maps?cid=7586752339214244619"}
+{
+ "slug": "dientico",
+ "nombre": "Dientico Consultorio Dental",
+ "logo_texto": "dientico",
+ "tipo": "cita",
+ "paleta": "porcelana",
+ "fuente": "fraunces",
+ "eyebrow": "Consultorio dental · Coapa, Coyoacán",
+ "colonia": "Coapa",
+ "h1": "Tu dentista de confianza en Coapa.",
+ "intro": "Atención cercana y profesional con la Dra. Janeth. Te explicamos cada paso de tu tratamiento, con precios justos y un consultorio cómodo y tranquilo.",
+ "nosotros_eyebrow": "Nosotros",
+ "nosotros_titulo": "Un consultorio pensado para que te sientas en confianza.",
+ "nosotros_texto": "En Dientico respetamos tus tiempos y te acompañamos en cada cita. La Dra. Janeth te atiende personalmente, te explica todo el proceso y busca que cada visita se sienta más tranquila. También atendemos urgencias.",
+ "rating": "5.0",
+ "num_resenas": "55",
+ "meta2": [
+  "1 a 1",
+  "atención personal de la doctora"
+ ],
+ "fotos": [
+  "img/consultorio.jpg",
+  "img/doctora.jpg",
+  "img/recepcion.jpg",
+  "img/sala.jpg",
+  "img/escalera.jpg"
+ ],
+ "sin_menu_texto": "Consultas, valoraciones, tratamientos y urgencias dentales. Así de fácil es empezar:",
+ "resenas": [
+  [
+   "Excelente servicio, súper profesional y precios accesibles.",
+   "Reseña en Google"
+  ],
+  [
+   "Me gustó mucho la atención, estaba buscando una dentista de cabecera y creo que ya la encontré; además los precios no están caros.",
+   "Reseña en Google"
+  ],
+  [
+   "Llegué por una urgencia y fui atendido con mucho profesionalismo, el consultorio es muy agradable. Los precios me parecieron justos y me explicaron todo el proceso.",
+   "Reseña en Google"
+  ]
+ ],
+ "horario": [
+  [
+   "Lunes, martes, miércoles y viernes",
+   "10:00 am – 2:00 pm · 5:00 – 7:00 pm"
+  ],
+  [
+   "Jueves",
+   "10:00 am – 2:00 pm"
+  ],
+  [
+   "Sábado",
+   "10:00 am – 3:00 pm"
+  ],
+  [
+   "Domingo",
+   "Cerrado"
+  ]
+ ],
+ "direccion": "Av. Alfredo V. Bonfil 25, Presidentes Ejidales 1ra Secc, Coapa, Coyoacán, CDMX",
+ "telefono": "56 4365 4310",
+ "whatsapp": "56 4365 4310",
+ "maps_url": "https://www.google.com/maps?cid=7586752339214244619",
+ "pasos": [
+  [
+   "Escríbenos por WhatsApp",
+   "Cuéntanos qué necesitas o si es una urgencia."
+  ],
+  [
+   "Agenda tu cita",
+   "Te atiende personalmente la Dra. Janeth."
+  ],
+  [
+   "Resuelve tus dudas",
+   "Te explicamos cada paso de tu tratamiento."
+  ]
+ ]
+}

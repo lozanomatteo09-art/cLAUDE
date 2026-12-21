@@ -9,6 +9,8 @@ Solo usa la biblioteca estándar. Las fotos se enlazan por URL (no se descargan)
 Si el JSON no pasa el control de calidad, no escribe nada y sale con código 2.
 """
 import html, json, os, sys, urllib.parse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pulir import pulir
 
 E = lambda s: html.escape(str(s), quote=True)
 
@@ -23,6 +25,8 @@ PALETAS = {
     "tonton": ("#141214", "#0d0c0d", "#f7eef2", "#fdf9fb", "#1a1418", "#6e6268", "#d84f8f", "#f28dbd", "#f2bcd6"),
     "mostaza":("#1d1b19", "#141312", "#f6f0e4", "#fdfaf4", "#1b1a18", "#6b6862", "#d9532b", "#f3c44a", "#ead9ae"),
     "jocho":  ("#181313", "#110d0d", "#fbf3e6", "#fffaf3", "#1c1616", "#6b6260", "#d7262e", "#f5c518", "#f5c518"),
+    # paleta clara: el hero va en claro con texto oscuro (consultorios, spas)
+    "porcelana": ("#f8eeeb", "#33272a", "#faf4f2", "#ffffff", "#2b2123", "#6b5e61", "#a8556a", "#ecb9c4", "#e6cfd3"),
     "verde":  ("#203a33", "#172b25", "#eef1ea", "#f9faf7", "#18211e", "#5f6964", "#c96a3b", "#eaa47f", "#bfd1c4"),
 }
 FUENTES = {
@@ -32,6 +36,21 @@ FUENTES = {
     "lilita":    ("Lilita One", "Lilita+One"),
     "playfair":  ("Playfair Display", "Playfair+Display:ital,wght@0,500;0,600;1,600"),
 }
+
+
+CLARAS = {"porcelana"}
+
+
+def boton(c):
+    """Oscurece el acento hasta que el texto blanco se lea bien (contraste 4.5)."""
+    v = [int(c[i:i + 2], 16) for i in (1, 3, 5)]
+    def lum(v):
+        q = [x / 255 for x in v]
+        q = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in q]
+        return .2126 * q[0] + .7152 * q[1] + .0722 * q[2]
+    while 1.05 / (lum(v) + .05) < 4.5:
+        v = [x * .97 for x in v]
+    return "#" + "".join(f"{int(x):02x}" for x in v)
 
 
 def falla(msg):
@@ -62,6 +81,7 @@ def validar(d):
 def construir(d):
     validar(d)
     hero, ink_bg_footer, cream, paper, ink, muted, acc, acc_l, eyeb = PALETAS.get(d.get("paleta", "olivo"), PALETAS["olivo"])
+    claro = d.get("paleta") in CLARAS
     fam, gf = FUENTES.get(d.get("fuente", "cormorant"), FUENTES["cormorant"])
     cita = d["tipo"] == "cita"
     verbo = "Agendar cita" if cita else "Reservar mesa"
@@ -115,6 +135,8 @@ def construir(d):
     else:
         txt = d.get("sin_menu_texto") or ("Escríbenos y te mandamos la lista de servicios y precios." if cita else "Escríbenos y te mandamos el menú completo del día.")
         cuerpo_menu = f'<p class="lead">{E(txt)}</p>'
+        if d.get("pasos"):
+            cuerpo_menu += '<ol class="pasos">' + "".join(f"<li><b>{i}</b><h3>{E(a)}</h3><p>{E(b)}</p></li>" for i, (a, b) in enumerate(d["pasos"], 1)) + "</ol>"
 
     quotes = "".join(f'<div class="quote"><p>“{E(r[0])}”</p><span>{E(r[1] if len(r) > 1 else "Reseña en Google")}</span></div>' for r in d["resenas"][:3])
     rows = "".join(f'<div class="row"><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in d["horario"])
@@ -129,7 +151,7 @@ def construir(d):
     ig_li = f'<li><a href="{E(ig)}" target="_blank" rel="noopener">Instagram</a></li>' if ig.startswith("https://") else ""
 
     css = f"""
-:root{{--hero:{hero};--foot:{ink_bg_footer};--cream:{cream};--paper:{paper};--ink:{ink};--muted:{muted};--acc:{acc};--accl:{acc_l};--eyeb:{eyeb};--line:rgba(0,0,0,.12)}}
+:root{{--hero:{hero};--foot:{ink_bg_footer};--cream:{cream};--paper:{paper};--ink:{ink};--muted:{muted};--acc:{acc};--btn:{boton(acc)};--herot:{ink if claro else cream};--heroe:{acc if claro else eyeb};--herol:{"rgba(0,0,0,.14)" if claro else "rgba(255,255,255,.18)"};--bandb:{cream if claro else hero};--bandt:{ink if claro else "#fff"};--bandl:{"rgba(0,0,0,.16)" if claro else "rgba(255,255,255,.25)"};--star:{acc if claro else acc_l};--accl:{acc_l};--eyeb:{eyeb};--line:rgba(0,0,0,.12)}}
 *{{box-sizing:border-box;margin:0;padding:0}}
 body{{background:var(--paper);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}}
 a{{color:inherit;text-decoration:none}}img{{display:block;width:100%;height:100%;object-fit:cover;background:#ddd}}
@@ -138,21 +160,21 @@ a{{color:inherit;text-decoration:none}}img{{display:block;width:100%;height:100%
 .demo{{background:#111;color:#eee;font-size:12px;text-align:center;padding:7px 12px;letter-spacing:.02em}}
 .eyebrow{{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}}
 .btn{{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 28px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1.5px solid currentColor;text-align:center}}
-.btn.fill{{background:var(--acc);border-color:var(--acc);color:#fff}}
+.btn.fill{{background:var(--btn);border-color:var(--btn);color:#fff}}
 nav{{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}}
 nav .w{{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}}
 .logo{{font-family:'{fam}',serif;font-size:30px;font-weight:700;font-style:italic;color:var(--acc);line-height:1}}
 .links{{display:flex;align-items:center;gap:32px;font-size:14px;color:var(--muted)}}
 .links .btn{{height:42px;padding:0 22px;font-size:12px}}
-.hero{{background:var(--hero);color:var(--cream)}}
+.hero{{background:var(--hero);color:var(--herot)}}
 .hero .w{{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:80px;padding-bottom:80px}}
-.hero .eyebrow{{color:var(--eyeb);margin-bottom:22px}}
+.hero .eyebrow{{color:var(--heroe);margin-bottom:22px}}
 .hero h1{{font-size:clamp(42px,5.6vw,72px);line-height:1.03;margin-bottom:24px}}
 .hero p{{font-size:17px;opacity:.85;max-width:450px;margin-bottom:36px}}
 .cta{{display:flex;gap:12px;flex-wrap:wrap}}
-.hero .btn.line{{color:var(--cream)}}
+.hero .btn.line{{color:var(--herot)}}
 .hero figure{{border-radius:28px;overflow:hidden;aspect-ratio:4/5}}
-.meta{{display:flex;gap:28px;margin-top:40px;padding-top:28px;border-top:1px solid rgba(255,255,255,.18);font-size:14px;opacity:.9}}
+.meta{{display:flex;gap:28px;margin-top:40px;padding-top:28px;border-top:1px solid var(--herol);font-size:14px;opacity:.9}}
 .meta b{{display:block;font-family:'{fam}',serif;font-size:30px;font-weight:600;line-height:1.1}}
 section{{padding:110px 0}}
 .split{{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}}
@@ -162,17 +184,17 @@ h2{{font-size:clamp(34px,4.2vw,54px);line-height:1.06;margin-bottom:22px}}
 .lead{{color:var(--muted);font-size:17px;max-width:470px;margin-bottom:30px}}
 .menu{{background:var(--cream)}}
 .menu .grid{{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}}
-.menu figure{{border-radius:28px;overflow:hidden;aspect-ratio:4/5;position:sticky;top:110px}}
+.menu figure{{border-radius:28px;overflow:hidden;aspect-ratio:4/5;position:sticky;top:110px}}.pasos{{list-style:none;margin:6px 0 8px}}.pasos li{{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:20px 0;border-top:1px solid var(--line)}}.pasos b{{font:600 26px/1.1 '{fam}',serif;color:var(--acc);grid-row:span 2}}.pasos h3{{font:600 22px/1.2 '{fam}',serif}}.pasos p{{color:var(--muted);font-size:15px}}
 .item{{display:flex;justify-content:space-between;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}}
 .item h3{{font-family:'{fam}',serif;font-size:24px;font-weight:600;line-height:1.15;margin-bottom:4px}}
 .item p{{color:var(--muted);font-size:15px}}
 .item .pr{{font-weight:700;white-space:nowrap;padding-top:4px}}
 .cat{{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin:34px 0 4px}}.cat:first-of-type{{margin-top:8px}}
 .menu .note{{margin-top:28px;font-size:14px;color:var(--muted)}}
-.band{{background:var(--acc);color:#fff;padding:96px 0}}
+.band{{background:var(--bandb);color:var(--bandt);padding:96px 0}}
 .band .eyebrow{{opacity:.85;margin-bottom:28px;text-align:center}}
-.quotes{{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}}
-.quote{{border-top:1px solid rgba(255,255,255,.35);padding-top:24px}}
+.quotes{{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}}.quote:first-child p{{font-size:clamp(26px,2.9vw,36px);line-height:1.18}}.st{{color:var(--star);letter-spacing:3px;font-size:14px;margin-bottom:14px}}
+.quote{{border-top:1px solid var(--bandl);padding-top:24px}}
 .quote p{{font-family:'{fam}',serif;font-size:24px;line-height:1.28;font-weight:500;margin-bottom:18px}}
 .quote span{{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}}
 .score{{text-align:center;margin-top:56px;font-size:15px;opacity:.9}}
@@ -216,7 +238,7 @@ footer .eyebrow{{color:var(--eyeb);margin-bottom:22px}}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family={gf}&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>{css}</style></head><body>
-{"" if d.get("sin_aviso") else f'<div class="demo">MUESTRA DE DISEÑO PARA {E(nombre.upper())} · Preparada por Matteo · No es el sitio oficial del negocio</div>'}
+{"" if d.get("sin_aviso") else f'<div class="demo">Muestra de diseño · No es el sitio oficial del negocio</div>'}
 <nav><div class="w"><a href="#" class="logo">{logo_html}</a><div class="links"><a href="#menu">{'Servicios' if cita else 'Menú'}</a><a href="#nosotros">Nosotros</a><a href="#visitanos">Visítanos</a><a class="btn fill" href="{E(accion)}"{tgt}>{E(verbo_corto)}</a></div></div></nav>
 <header class="hero"><div class="w"><div>
 <p class="eyebrow">{E(d.get('eyebrow', ''))}</p>
@@ -236,7 +258,7 @@ footer .eyebrow{{color:var(--eyeb);margin-bottom:22px}}
 <div class="band"><div class="w"><p class="eyebrow">Lo que dicen nuestros clientes</p><div class="quotes">{quotes}</div>
 <div class="score"><b>{E(rating)} de 5</b>con {E(nres)} reseñas en Google</div></div></div>
 <section class="visit" id="visitanos"><div class="w split"><div>
-<p class="eyebrow">Visítanos</p><h2 class="serif">{E(d.get('visita_titulo', 'Te esperamos' + (' en la ' + colonia if colonia else '') + '.'))}</h2>
+<p class="eyebrow">Visítanos</p><h2 class="serif">{E(d.get('visita_titulo', 'Te esperamos' + (' en ' + colonia if colonia else '') + '.'))}</h2>
 <dl class="rows">{rows}<div class="row"><dt>Dirección</dt><dd>{E(d['direccion'])} · <a href="{E(maps)}" target="_blank" rel="noopener">Abrir en Google Maps</a></dd></div>{tel_row}</dl>
 <div class="cta"><a class="btn fill" href="{E(accion)}"{tgt}>{E(accion_txt)}</a><a class="btn" style="color:var(--ink)" href="{E(maps)}" target="_blank" rel="noopener">Cómo llegar</a></div>
 </div><figure><img src="{E(VISITA)}" alt="{E(nombre)}" loading="lazy"></figure></div></section>
@@ -245,7 +267,7 @@ footer .eyebrow{{color:var(--eyeb);margin-bottom:22px}}
 <div><h4>Horario</h4><ul>{hor_pie}</ul></div>
 <div><h4>Visita</h4><ul><li><a href="#menu">{'Servicios' if cita else 'Menú'}</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="{E(maps)}" target="_blank" rel="noopener">Cómo llegar</a></li>{ig_li}</ul></div>
 {contacto_col}</div>
-<div class="legal"><span>© 2026 {E(nombre)}</span><span>{E(d.get("legal", "Muestra de diseño · Fotos y reseñas de Google"))}</span></div></div></footer>
+<div class="legal"><span>© 2026 {E(nombre)}</span><span>{E(d.get("legal", "Muestra preparada por Matteo · Fotos y reseñas de Google"))}</span></div></div></footer>
 <div class="mbar"><a class="btn" href="#menu" style="color:var(--ink)">{'Servicios' if cita else 'Ver menú'}</a><a class="btn fill" href="{E(accion)}"{tgt}>{E(verbo_corto)}</a></div>
 </body></html>"""
 
@@ -275,6 +297,8 @@ if __name__ == "__main__":
                ".fh h3{font-size:24px;line-height:1.15}.fh span{font-weight:700;color:var(--acc);white-space:nowrap}.fb p{color:var(--muted);font-size:15px;margin-top:8px;line-height:1.55}"
                "@media(max-width:820px){.favs{padding:72px 0}.fgrid{grid-template-columns:1fr}}")
         out = out.replace("</style>", css + "</style>", 1)
+    if data.get("franja_color"):
+        out = out.replace("</style>", ".band{background:var(--btn);color:#fff}.st{color:#fff}</style>", 1)
     if data.get("fuente") == "lilita":
         out = out.replace("</style>", "h1,h2,h3,.serif,.logo,.item h3{font-weight:400!important;font-style:normal!important;letter-spacing:.01em}.logo span{text-transform:uppercase}</style>", 1)
     if data.get("modo_pedido"):
@@ -319,6 +343,11 @@ if __name__ == "__main__":
     if data.get("menu_pagina"):
         out = out.replace('href="#menu"', 'href="menu/"')
         out = out.replace('<p class="note">', '<p class="note"><a href="menu/" style="font-weight:700;text-decoration:underline">Ver el menú completo →</a><br>', 1)
+    data_t = data.get("titulo") or f"{data['nombre']} · {data.get('eyebrow', '')}".strip(" ·")
+    extra = ""
+    if data.get("orden_pedido"):
+        extra = "@media(max-width:860px){.links .navir{display:none!important}.lgi{width:44px;height:44px}}"
+    out = pulir(out, data["slug"], data_t, data["intro"], data["fotos"][0], extra)
     raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     carpeta = os.path.join(raiz, data["slug"])
     os.makedirs(carpeta, exist_ok=True)
