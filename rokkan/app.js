@@ -128,10 +128,25 @@ const estado=s=>{
 };
 
 /* ---------- inicio ---------- */
-$('platos').innerHTML=FIRMA.map(([n,p,d])=>`<div class="plato"><div class="nl"><h3>${esc(n)}</h3><span class="dots"></span><span class="pr">${esc(p)}</span></div><p>${esc(d)}</p></div>`).join('');
+const FOTO=['ramen','tantan','rokkanroll','dragon','chirashi','gyozas'],favf=$('favf');let fv=0,fPausa=false;
+favf.insertAdjacentHTML('afterbegin',FIRMA.map(([n],i)=>`<figure class="${i?'':'on'}"><img ${i?'data-':'loading="lazy" '}src="img/foto-${FOTO[i]}.webp" width="1200" height="1500" alt="${esc(n)} de Rokkan" draggable="false"></figure>`).join(''));
+$('seg').innerHTML=FIRMA.map(()=>'<i><b></b></i>').join('');
+$('platos').innerHTML=FIRMA.map(([n,p,d],i)=>`<li><button type="button" class="fb" data-i="${i}"><span>${esc(n)}</span><span class="dots"></span><span class="pr">${esc(p)}</span></button><div class="fd"><div><p>${esc(d)}</p><button type="button" class="arma" data-ver="${i}">Ver cómo se arma</button></div></div></li>`).join('');
+const favCarga=i=>{const m=favf.querySelectorAll('figure img')[i%FIRMA.length];if(m.dataset.src){m.src=m.dataset.src;delete m.dataset.src;}};
+const favVa=i=>{fv=(i+FIRMA.length)%FIRMA.length;const [n,p]=FIRMA[fv];favCarga(fv);if(favf._vis)favCarga(fv+1);[...favf.querySelectorAll('figure')].forEach((f,j)=>f.classList.toggle('on',j===fv));[...$('seg').children].forEach((s,j)=>{s.className=j<fv?'ya':'';});void $('seg').offsetWidth;$('seg').children[fv].className='on';[...$('platos').children].forEach((l,j)=>{l.classList.toggle('on',j===fv);l.firstChild.setAttribute('aria-expanded',j===fv);});$('favn').textContent=n;$('favp').textContent=p;$('favil').classList.toggle('on',FOTO[fv]==='chirashi');};
+favVa(0);
+$('seg').addEventListener('animationend',()=>favVa(fv+1));
+const favQuieto=()=>favf.classList.toggle('quieto',fPausa||!favf._vis);
+new IntersectionObserver(e=>{favf._vis=e[0].isIntersecting;if(favf._vis)favCarga(fv+1);favQuieto();},{threshold:.25}).observe(favf);
+$('platos').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ver!==undefined){manual();dibuja(+b.dataset.ver);(innerWidth<981?$('stage'):$('platillo')).scrollIntoView({block:innerWidth<981?'center':'start',behavior:RM?'auto':'smooth'});}else favVa(+b.dataset.i);});
+$('favan').addEventListener('click',()=>favVa(fv-1));$('favsi').addEventListener('click',()=>favVa(fv+1));
+$('favpz').addEventListener('click',()=>{fPausa=!fPausa;favQuieto();$('favpz').textContent=fPausa?'►':'❚❚';$('favpz').setAttribute('aria-label',fPausa?'Reanudar la rotación':'Pausar la rotación');});
+if(RM)$('favpz').hidden=true;
+{let x0=null,y0=0;favf.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});favf.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0,v=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(d)>42&&Math.abs(d)>Math.abs(v)*1.3)favVa(fv+(d<0?1:-1));},{passive:true});}
+RK.vapor($('hv'),{cx:.5,an:.36,fz:.95});
 const pintaCasas=()=>{
   const hoy=cdmx().d;
-  $('casas').innerHTML=SUC.map(s=>{const e=estado(s);return `<article class="casa-s"><span class="tag">${esc(s.tag)}</span><h3>${esc(s.n)}</h3><p class="st"><span class="dot${e.on?' on':''}"></span>${esc(e.t)}</p><p class="dir">${esc(s.dir)}, CDMX</p><p class="rate">★ ${esc(s.rate)}</p><dl class="horas">${s.h.map(([d,h,ds])=>`<div${ds.includes(hoy)?' class="hoy"':''}><dt>${esc(d)}</dt><dd>${esc(h)}</dd></div>`).join('')}</dl><p class="tel"><a href="tel:+52${s.tel.replace(/\s/g,'')}">${esc(s.tel)}</a></p><div class="acc"><a href="#reservar" data-suc="${s.id}">Reservar aquí</a><a href="${esc(s.map)}">Cómo llegar</a>${s.dom?`<a href="${esc(s.dom)}">Pedir a domicilio</a>`:''}</div></article>`;}).join('');
+  $('casas').innerHTML=SUC.map(s=>{const e=estado(s);return `<article class="casa-s"><figure class="sf"><img src="img/suc-${s.id}.webp" alt="Rokkan ${esc(s.n)}" loading="lazy" width="1200" height="800"></figure><span class="tag">${esc(s.tag)}</span><h3>${esc(s.n)}</h3><p class="st"><span class="dot${e.on?' on':''}"></span>${esc(e.t)}</p><p class="dir">${esc(s.dir)}, CDMX</p><p class="rate">★ ${esc(s.rate)}</p><dl class="horas">${s.h.map(([d,h,ds])=>`<div${ds.includes(hoy)?' class="hoy"':''}><dt>${esc(d)}</dt><dd>${esc(h)}</dd></div>`).join('')}</dl><p class="tel"><a href="tel:+52${s.tel.replace(/\s/g,'')}">${esc(s.tel)}</a></p><div class="acc"><a href="#reservar" data-suc="${s.id}">Reservar aquí</a><a href="${esc(s.map)}">Cómo llegar</a>${s.dom?`<a href="${esc(s.dom)}">Pedir a domicilio</a>`:''}</div></article>`;}).join('');
   const ab=SUC.filter(s=>estado(s).on).length;
   $('hoyres').innerHTML=ab?`<span class="dot on"></span>${ab===3?'Las tres sucursales están abiertas ahora':ab+' de 3 sucursales abiertas ahora'}`:`<span class="dot"></span>Ahora estamos cerrados · reserve para su próxima visita`;
 };
@@ -140,49 +155,57 @@ setInterval(pintaCasas,60000);
 $('ftel').innerHTML=SUC.map(s=>`<li>${esc(s.n)} · ${esc(s.tel)}</li>`).join('');
 
 /* ---------- dentro del plato ---------- */
-document.body.insertAdjacentHTML('afterbegin',RK.defs());
-const ITEMS=CARTA.flatMap(([cat,,its])=>its.map(([n,p,d,o])=>({n,p,d,o,cat})));
+const ITEMS=CARTA.flatMap(([cat,,its])=>its.map(([n,p,d,o])=>({n,p,d,o,cat}))).filter(x=>RK.tiene(x.n));
 const OPS=it=>{if(Array.isArray(it.o))return it.o.map(x=>x[0]);const t=(typeof it.o==='string'?it.o:'')||(/Elija[^:]*:/.test(it.d)?it.d:'');const m=t.match(/Elija[^:]*:\s*(.+)$/);return m?m[1].replace(/\.$/,'').split(/,\s*/):[];};
 const vOf=l=>l?l.split(' (')[0]:undefined;
-const abre=(el,v)=>{el.classList.toggle('open',v);};
-const anima=el=>{abre(el,false);requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>abre(el,true),RM?0:160)));};
-let iH=0,visto=false;
-const dibuja=i=>{
+const dura=E=>1300+E.q.L.length*330,zz=ms=>new Promise(r=>setTimeout(r,ms));
+let iH=0,auto=!RM,turno=0;
+const E1=new RK.Escena($('stage'),{alMover:t=>{$('sl').value=t*1000;txtA();}});
+const txtA=()=>{const a=$('armar');if(a){const o=E1.t<.5;if(a._o!==o){a._o=o;a.textContent=o?'Armar el plato':'Separar ingredientes';}}};
+const manual=()=>{auto=false;turno++;};
+const dibuja=async(i,abre=true)=>{
   iH=i;const [n,p,d]=FIRMA[i];
-  $('stage').innerHTML=RK.svg(n)+'<span class="hint" id="hint"></span>';
   $('stage').setAttribute('aria-label',`${n}: ${RK.capas(n).join(', ')}`);
   $('dinfo').innerHTML=`<div class="nl"><h3>${esc(n)}</h3><span class="dots"></span><span class="pr">${esc(p)}</span></div><p>${esc(d)}</p><div class="dacc"><button class="btn" type="button" id="armar">Separar ingredientes</button><a class="btn" href="#carta">Ver la carta completa</a></div>`;
-  $('armar').addEventListener('click',()=>{visto=true;toggle();});
-  [...$('dtabs').children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i);});
-  txtA();
+  $('armar').addEventListener('click',()=>{manual();cambia(E1);});
+  [...$('dtabs').children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i);if(j===i&&innerWidth<721)$('dtabs').scrollTo({left:b.offsetLeft-24,behavior:'smooth'});});
+  E1.para();if(!await E1.carga(n))return false;
+  E1.pone(0);$('sl').value=1000;txtA();if(abre){await zz(RM?0:500);E1.ve(0,1500);}return true;
 };
-const txtA=()=>{const o=$('stage').classList.contains('open'),a=$('armar'),h=$('hint');if(a)a.textContent=o?'Armar el plato':'Separar ingredientes';if(h)h.textContent=o?'Toque para armar':'Toque para separar';};
-const toggle=v=>{abre($('stage'),v===undefined?!$('stage').classList.contains('open'):v);txtA();};
+const cambia=E=>E.t<.5?E.ve(1,dura(E),true):E.ve(0,1300);
 $('dtabs').innerHTML=FIRMA.map(([n],i)=>`<button type="button" data-i="${i}">${esc(n.replace(' · Spicy',''))}</button>`).join('');
-$('dtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;visto=true;dibuja(+b.dataset.i);anima($('stage'));setTimeout(txtA,RM?0:200);});
-$('stage').addEventListener('click',()=>{visto=true;toggle();});
-dibuja(0);
-const stObs=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting&&!visto){visto=true;setTimeout(()=>toggle(true),RM?0:350);stObs.disconnect();}},{threshold:.4});
+$('dtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;manual();dibuja(+b.dataset.i);});
+$('stage').addEventListener('click',()=>{manual();cambia(E1);});
+$('sl').addEventListener('input',()=>{manual();E1.para();E1.pone(1-$('sl').value/1000);txtA();});
+/* solo, mientras nadie toque: separa, arma y pasa al siguiente platillo */
+const solo=async()=>{
+  const yo=++turno,sigue=()=>auto&&yo===turno,pausa=async ms=>{let q=ms;while(q>0&&sigue()){await zz(200);if(E1.vis&&!document.hidden)q-=200;}return sigue();};
+  let i=0;while(sigue()){
+    if(!await dibuja(i,false))return;if(!await pausa(900))return;await E1.ve(0,1600);if(!await pausa(2600))return;
+    await E1.ve(1,dura(E1),true);if(!await pausa(3200))return;i=(i+1)%FIRMA.length;}
+};
+const stObs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){stObs.disconnect();if(auto)solo();else if(!E1.q)dibuja(iH,!RM);}},{rootMargin:'300px'});
 stObs.observe($('stage'));
 
 /* ventana "cómo se arma" */
 let mI=0,mV,mFoco=null;
-const pintaM=(i,v)=>{
+let E2=null;
+const pintaM=async(i,v)=>{
   mI=(i+ITEMS.length)%ITEMS.length;const it=ITEMS[mI],ops=OPS(it);mV=v??ops[0];
-  $('rkm-c').textContent=it.cat;$('rkm-t').textContent=it.n;$('rkm-p').textContent=it.p;
-  $('rkm-d').textContent=it.d;
+  $('rkm-c').textContent=it.cat;$('rkm-t').textContent=it.n;$('rkm-p').textContent=it.p;$('rkm-d').textContent=it.d;
   $('rkm-op').innerHTML=ops.length>1?ops.map(o=>`<button type="button" class="${o===mV?'on':''}" data-v="${esc(o)}" aria-pressed="${o===mV}">${esc(o)}</button>`).join(''):'';
-  $('rkm-s').innerHTML=RK.svg(it.n,vOf(mV));
+  if(!E2)E2=new RK.Escena($('rkm-s'),{alMover:txtM});
   $('rkm-s').setAttribute('aria-label',`${it.n}: ${RK.capas(it.n,vOf(mV)).join(', ')}`);
-  anima($('rkm-s'));$('rkm-arm').textContent='Armar el plato';
+  E2.para();if(!await E2.carga(it.n,vOf(mV)))return;E2.pone(0);txtM();await zz(RM?0:450);if(!$('rkm').hidden)E2.ve(0,1300);
 };
+const txtM=()=>{$('rkm-arm').textContent=E2&&E2.t<.5?'Armar el plato':'Separar';};
 const abreM=(i,btn)=>{mFoco=btn||document.activeElement;const m=$('rkm');m.hidden=false;document.documentElement.classList.add('lock');pintaM(i);requestAnimationFrame(()=>m.classList.add('on'));$('rkm-x').focus();};
-const cierraM=()=>{const m=$('rkm');if(m.hidden)return;m.classList.remove('on');document.documentElement.classList.remove('lock');setTimeout(()=>{m.hidden=true;$('rkm-s').innerHTML='';},RM?0:250);if(mFoco&&mFoco.focus)mFoco.focus();};
+const cierraM=()=>{const m=$('rkm');if(m.hidden)return;m.classList.remove('on');document.documentElement.classList.remove('lock');setTimeout(()=>{m.hidden=true;if(E2){E2.para();E2.ficha++;}},RM?0:250);if(mFoco&&mFoco.focus)mFoco.focus();};
 $('rkm-x').addEventListener('click',cierraM);
 $('rkm').addEventListener('click',e=>{if(e.target===$('rkm'))cierraM();});
 $('rkm-prev').addEventListener('click',()=>pintaM(mI-1));
 $('rkm-next').addEventListener('click',()=>pintaM(mI+1));
-$('rkm-arm').addEventListener('click',()=>{const s=$('rkm-s'),o=!s.classList.contains('open');abre(s,o);$('rkm-arm').textContent=o?'Armar el plato':'Separar ingredientes';});
+$('rkm-arm').addEventListener('click',()=>{if(E2&&E2.q)cambia(E2);});
 $('rkm-s').addEventListener('click',()=>$('rkm-arm').click());
 $('rkm-op').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pintaM(mI,b.dataset.v);const n=$('rkm-op').querySelector('.on');if(n)n.focus();});
 addEventListener('keydown',e=>{if($('rkm').hidden)return;if(e.key==='Escape')cierraM();else if(e.key==='ArrowRight')pintaM(mI+1);else if(e.key==='ArrowLeft')pintaM(mI-1);else if(e.key==='Tab'){const f=[...$('rkm').querySelectorAll('button')].filter(b=>b.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
@@ -193,9 +216,9 @@ const favs=new Set(FIRMA.map(f=>f[0]));
 const hot=t=>/spicy|picante|rayu|jalape/i.test(t);
 const opt=o=>!o?'':Array.isArray(o)?`<p class="op">${o.map(([a,b])=>`${esc(a)} <b>${esc(b)}</b>`).join(' &nbsp;·&nbsp; ')}</p>`:`<p class="op">${esc(o)}</p>`;
 $('tabs').innerHTML=CARTA.map(([n],i)=>`<button type="button" data-c="${i}">${esc(n)}</button>`).join('');
-$('cats').innerHTML=CARTA.map(([n,jp,its],i)=>`<section class="cat" id="cat${i}"><div class="ch"><span class="jp">${esc(jp)}</span><h2>${esc(n)}</h2></div><div class="items">${its.map(([a,p,d,o])=>{const t=[a,d,Array.isArray(o)?o.map(x=>x[0]).join(' '):(o||'')].join(' ');return `<div class="it" data-t="${esc(sinAc(t))}"><div class="nl"><h3>${esc(a)}${favs.has(a)?'<span class="mk">Favorito</span>':''}${hot(a+' '+d)?'<span class="mk hot">Picante</span>':''}</h3><span class="dots"></span><span class="pr">${esc(p)}</span></div><p>${esc(d)}</p>${opt(o)}<button type="button" class="arma" data-k="${ITEMS.findIndex(x=>x.n===a)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 13l7 3.5 7-3.5M3 9.5l7 3.5 7-3.5M10 3L3 6.5 10 10l7-3.5z"/></svg>Cómo se arma</button></div>`;}).join('')}</div></section>`).join('');
+$('cats').innerHTML=CARTA.map(([n,jp,its],i)=>`<section class="cat" id="cat${i}"><div class="ch"><span class="jp">${esc(jp)}</span><h2>${esc(n)}</h2></div><div class="items">${its.map(([a,p,d,o])=>{const t=[a,d,Array.isArray(o)?o.map(x=>x[0]).join(' '):(o||'')].join(' ');const k=ITEMS.findIndex(x=>x.n===a);return `<div class="it" data-t="${esc(sinAc(t))}"><button type="button" class="th arma0" ${k<0?'disabled':`data-k="${k}"`} aria-label="Ver ${esc(a)}"><img src="img/t/${sinAc(a).replace(/[^a-z0-9]+/g,'-')}.webp" width="264" height="264" alt="" loading="lazy"></button><div><div class="nl"><h3>${esc(a)}${favs.has(a)?'<span class="mk">Favorito</span>':''}${hot(a+' '+d)?'<span class="mk hot">Picante</span>':''}</h3><span class="dots"></span><span class="pr">${esc(p)}</span></div><p>${esc(d)}</p>${opt(o)}${k<0?'':`<button type="button" class="arma" data-k="${k}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 13l7 3.5 7-3.5M3 9.5l7 3.5 7-3.5M10 3L3 6.5 10 10l7-3.5z"/></svg>Cómo se arma</button>`}</div></div>`;}).join('')}</div></section>`).join('');
 const cats=[...document.querySelectorAll('.cat')];
-$('cats').addEventListener('click',e=>{const b=e.target.closest('.arma');if(b)abreM(+b.dataset.k,b);});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)abreM(+b.dataset.k,b);});
 const tabBtns=[...document.querySelectorAll('#tabs button')];
 const filtra=()=>{
   const q=sinAc($('q').value.trim());
@@ -237,6 +260,9 @@ $('gprev').addEventListener('click',()=>step(-1));
 $('gnext').addEventListener('click',()=>step(1));
 strip.tabIndex=0;
 strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
+
+strip.querySelectorAll('figure').forEach(f=>{const i=f.firstElementChild,b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ampliar foto');f.append(b);b.append(i);});
+{const v=$('visor'),im=v.querySelector('img');strip.addEventListener('click',e=>{const i=e.target.closest('figure')?.querySelector('img');if(!i||!v.showModal)return;im.src=i.src;im.alt=i.alt;v.showModal();});v.addEventListener('click',()=>v.close());}
 
 /* ---------- reservaciones ---------- */
 const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
